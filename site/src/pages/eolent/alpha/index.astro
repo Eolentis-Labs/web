@@ -1,0 +1,43 @@
+---
+import Base from "../../../layouts/Base.astro";
+---
+<Base
+  title="Eolent alpha status and known limitations"
+  description="What the Eolent alpha is, what may break, how breaking changes are announced, and the limitations that are known today."
+  noindex
+>
+  <div class="prose-eolent max-w-3xl pt-10">
+    <h1 class="text-4xl font-semibold tracking-tight text-zinc-100">Eolent alpha: status and known limitations</h1>
+    <p class="text-zinc-400">As of 2026-11-30, copied from the stability page. The repository documents are the source of truth; if this page and the <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/stability.md">stability page</a> disagree, the stability page wins.</p>
+
+    <h2>What alpha means</h2>
+    <ul>
+      <li>Versions are <code>0.1.0-alpha.N</code>. Anything may change in any release.</li>
+      <li>Every breaking change is recorded in the <a href="https://github.com/eolent/eolent-dotnet/blob/main/CHANGELOG.md">changelog</a>, and a change that needs work from you has upgrade notes. There is no promise of advance notice while the version is alpha.</li>
+      <li>The npm packages are published under the <code>next</code> tag, not <code>latest</code>.</li>
+      <li>The generated code is yours; a release lists what changed in what the generators write.</li>
+      <li>Do not build something you want to keep on an alpha without reading the stability page first.</li>
+    </ul>
+
+    <h2>Known limitations</h2>
+    <ul>
+      <li><strong>Conformance.</strong> The specification's suite run against a generated application: 40 pass, 0 fail, 9 skipped. Three skips are the fixed-tenant tests (the application has no fixed tenant, so it does not claim them). Six need a host principal inside a tenant, a rule the specification has not settled.</li>
+      <li><strong>Tenant existence.</strong> A caller can learn whether a tenant id or slug exists without a token, on the operations that need none. The answer is the specification's, and a decision about it is open.</li>
+      <li><strong>Background work.</strong> The outbox is delivered by an in-process dispatcher; there is no job scheduler yet.</li>
+      <li><strong>Screens.</strong> The platform has screens for identity, tenants and the audit log. There are none yet for settings, jobs and files.</li>
+      <li><strong>Documentation.</strong> There is no documentation site yet: the documents are in the repositories.</li>
+      <li><strong>Security review.</strong> The first review was made by the maintainers' tooling, and its probes run in CI. An outside review has not happened.</li>
+    </ul>
+    <p>These limitations are listed in <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/stability.md">section 8 of the stability page</a>; the release notes of each alpha say which are gone.</p>
+
+    <h2>What was proven, and how</h2>
+    <p>
+      The project's CI runs the getting-started page and the tutorial on an application generated from the templates, with the packages installed from a local feed. The first alpha adds the install from nuget.org and npm. Nothing here is an independent test: a person outside the project taking the same path is the next step, and until that has happened the project makes no claim about how long it takes.
+    </p>
+
+    <h2>Reporting a problem</h2>
+    <p>
+      Open an issue in <a href="https://github.com/eolent/eolent-dotnet/issues">eolent-dotnet</a>, <a href="https://github.com/eolent/eolent-react/issues">eolent-react</a> or <a href="https://github.com/eolent/eolent/issues">the hub</a>. A security problem goes through the process in each repository's <code>SECURITY.md</code>, not a public issue.
+    </p>
+  </div>
+</Base>

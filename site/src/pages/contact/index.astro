@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/Base.astro";
+import { company } from "../../data/company";
+---
+<Base title="Contact Eolentis Labs" description="How to reach Eolentis Labs, and where to report a bug or a security problem in Eolent.">
+  <div class="prose-eolent max-w-3xl pt-10">
+    <h1 class="text-4xl font-semibold tracking-tight text-zinc-100">Contact</h1>
+    <h2>The company</h2>
+    <p>E-mail <a href={`mailto:${company.email}`}>{company.email}</a> for anything about Eolentis Labs, including Review Bot.</p>
+    <h2>Eolent: questions, bugs and ideas</h2>
+    <ul>
+      <li>A bug or a missing piece: an issue in <a href="https://github.com/eolent/eolent-dotnet/issues">eolent-dotnet</a>, <a href="https://github.com/eolent/eolent-react/issues">eolent-react</a> or <a href="https://github.com/eolent/eolent/issues">the hub</a>.</li>
+      <li>A change you would like to make: read <a href="https://github.com/eolent/eolent/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> first.</li>
+    </ul>
+    <h2>A security problem</h2>
+    <p>Do not open a public issue. Follow the process in the <code>SECURITY.md</code> of the repository concerned, for example <a href="https://github.com/eolent/eolent/blob/main/SECURITY.md">the hub's</a>.</p>
+  </div>
+</Base>

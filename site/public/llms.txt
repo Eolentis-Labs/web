@@ -1,0 +1,16 @@
+# Eolentis Labs
+
+> Eolentis Labs builds Eolent, an open-source framework for multi-tenant business applications, and Review Bot, AI code review for the codebases you already have.
+
+## Eolent
+
+- [Eolent](https://eolentislabs.com/eolent/): what it is and the short path to try it (alpha)
+- [Alpha status](https://eolentislabs.com/eolent/alpha/): what may break and the known limitations
+- [Hub repository](https://github.com/eolent/eolent): specification, conformance suite, architecture decisions, documentation; its llms.txt indexes the documents
+- [eolent-dotnet](https://github.com/eolent/eolent-dotnet): the .NET reference implementation
+- [eolent-react](https://github.com/eolent/eolent-react): the React kit
+
+## Company
+
+- [About](https://eolentislabs.com/about/)
+- [Contact](https://eolentislabs.com/contact/)

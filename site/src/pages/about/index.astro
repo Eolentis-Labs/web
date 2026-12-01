@@ -1,0 +1,34 @@
+---
+import Base from "../../layouts/Base.astro";
+import { company } from "../../data/company";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: company.displayName,
+  legalName: company.legalName,
+  url: "https://eolentislabs.com/",
+  email: company.email,
+  sameAs: ["https://github.com/eolent", "https://github.com/Eolentis-Labs"],
+};
+---
+<Base title="About Eolentis Labs" description="Eolentis Labs builds Eolent, an open-source framework for multi-tenant business applications, and Review Bot, AI code review for the codebases you already have." jsonLd={jsonLd}>
+  <div class="prose-eolent max-w-3xl pt-10">
+    <h1 class="text-4xl font-semibold tracking-tight text-zinc-100">About Eolentis Labs</h1>
+    <p>
+      Eolentis Labs builds <a href="/eolent/">Eolent</a>, an open-source framework for multi-tenant business applications, and <a href="/">Review Bot</a>, AI code review for the codebases you already have.
+    </p>
+
+    <h2>Eolent</h2>
+    <p>
+      Eolent is open source under the Apache License 2.0. It is in alpha. The code, the specification and the documentation are on <a href="https://github.com/eolent">GitHub</a>; <a href="/eolent/alpha/">the alpha page</a> says what works and what does not yet.
+    </p>
+
+    <h2>Review Bot</h2>
+    <p>
+      Review Bot is a commercial product that reviews pull requests against a team's own conventions, for teams that work in Bitbucket, self-managed GitLab, GitHub and Jenkins. Eolent's own pull requests are reviewed by it too. <a href="/">More on the front page</a>.
+    </p>
+
+    <h2>Contact</h2>
+    <p>See the <a href="/contact/">contact page</a>.</p>
+  </div>
+</Base>
