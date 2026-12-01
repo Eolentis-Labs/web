@@ -1,0 +1,16 @@
+---
+import { company } from "../data/company";
+---
+<footer class="mt-24 border-t border-white/10">
+  <div class="mx-auto max-w-5xl px-6 py-10 text-sm text-zinc-400 flex flex-col gap-4 sm:flex-row sm:justify-between">
+    <div>© {new Date().getFullYear()} {company.legalName}</div>
+    <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-2">
+      <a class="hover:text-white" href="/eolent/">Eolent</a>
+      <a class="hover:text-white" href="/">Review Bot</a>
+      <a class="hover:text-white" href="/about/">About</a>
+      <a class="hover:text-white" href="/contact/">Contact</a>
+      <a class="hover:text-white" href="/privacy/">Privacy</a>
+      <a class="hover:text-white" href="/imprint/">Imprint</a>
+    </nav>
+  </div>
+</footer>

@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import { company, assertCompanyComplete } from "../../data/company";
+assertCompanyComplete();
+const rows: [string, string][] = [
+  ["Company", company.legalName],
+  ["Registered office", company.address],
+  ["Company ID", company.registrationId],
+  ["Register", company.register],
+  ["VAT ID", company.vatId],
+  ["Represented by", company.representative],
+  ["E-mail", company.email],
+].filter(([, v]) => v !== "") as [string, string][];
+---
+<Base title="Imprint: Eolentis Labs" description="Company details of Eolentis labs s.r.o., the company behind Eolent and Review Bot.">
+  <div class="prose-eolent max-w-3xl pt-10">
+    <h1 class="text-4xl font-semibold tracking-tight text-zinc-100">Imprint</h1>
+    <table>
+      <tbody>
+        {rows.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+      </tbody>
+    </table>
+    <p>This site is operated by the company above. For how it handles data, see the <a href="/privacy/">privacy page</a>.</p>
+  </div>
+</Base>

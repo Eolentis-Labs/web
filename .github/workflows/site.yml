@@ -1,0 +1,62 @@
+name: site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Install
+        working-directory: site
+        run: npm ci
+      - name: Build
+        working-directory: site
+        # SITE_PUBLISH=1 makes the build refuse an incomplete imprint, so it is set only for the real deploy (a push to main).
+        env:
+          SITE_PUBLISH: ${{ github.event_name == 'push' && '1' || '0' }}
+        run: npm run build
+      - name: Check
+        working-directory: site
+        run: npm run check
+      - name: Add the pages that are not built by Astro
+        # `/` is the hand-written index.html at the root of the repository until the front page is reworked.
+        run: |
+          cp index.html site/dist/index.html
+          cp CNAME site/dist/CNAME
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    # Runs only on main and only when the repository variable PAGES_FROM_ACTIONS is "true", which is set after
+    # Settings > Pages > Source has been changed to "GitHub Actions". Until then GitHub keeps serving the
+    # root of the main branch, which has no /eolent/ pages.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_FROM_ACTIONS == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

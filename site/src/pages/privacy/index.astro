@@ -1,0 +1,34 @@
+---
+import Base from "../../layouts/Base.astro";
+import { company } from "../../data/company";
+---
+<Base title="Privacy: eolentislabs.com" description="What eolentislabs.com collects (nothing of its own), who hosts it, and how to reach us about your data.">
+  <div class="prose-eolent max-w-3xl pt-10">
+    <h1 class="text-4xl font-semibold tracking-tight text-zinc-100">Privacy</h1>
+    <p class="text-zinc-400">This page describes eolentislabs.com. It does not cover GitHub, nuget.org or npm, which have their own policies.</p>
+
+    <h2>What this site collects</h2>
+    <p>
+      The pages of this site set no cookies and run no analytics, and there is no form: nothing you type here is sent to us. The pages under <code>/eolent/</code>, <code>/about/</code>, <code>/contact/</code>, <code>/privacy/</code> and <code>/imprint/</code> load no third-party scripts, fonts or trackers.
+    </p>
+    <p>
+      One exception for now: the front page (<code>/</code>) loads its styling from the Tailwind CSS content delivery network (<code>cdn.tailwindcss.com</code>), so that provider receives the usual technical data of your request, such as your IP address. This is planned to change.
+    </p>
+
+    <h2>Hosting</h2>
+    <p>
+      The site is hosted on GitHub Pages. As the host, GitHub receives the usual technical data of a web request (for example your IP address and browser) and may keep it in its logs under its own privacy statement. We do not receive that data from GitHub for individual visitors.
+    </p>
+
+    <h2>When you write to us</h2>
+    <p>
+      If you e-mail <a href={`mailto:${company.email}`}>{company.email}</a>, we use your address and your message to answer you and keep them for as long as the conversation or the business relationship needs. We do not pass them on for marketing.
+    </p>
+
+    <h2>Who is responsible</h2>
+    <p>{company.legalName}. Company details are on the <a href="/imprint/">imprint</a>. You can ask us what we hold about you, ask for it to be corrected or deleted, or object to its use, by e-mail.</p>
+
+    <h2>If this changes</h2>
+    <p>If the site ever adds analytics or a form, this page changes first and says what is collected, why and for how long.</p>
+  </div>
+</Base>
