@@ -7,11 +7,11 @@ export const company = {
   displayName: "Eolentis Labs",
   legalName: "Eolentis labs s.r.o.",
   email: "hello@eolentislabs.com",
-  address: "", // registered office, as in the register
-  registrationId: "", // company identification number (IČO)
-  register: "", // the register and file number, for example "registered in the commercial register kept by ..., file C ..."
-  vatId: "", // optional: leave empty if the company is not a VAT payer
-  representative: "", // who represents the company
+  address: "Korunní 2569/108, Vinohrady, 101 00 Praha 10", // registered office, as in the register
+  registrationId: "24180149", // company identification number (IČO)
+  register: "C 186129 vedená u Městského soudu v Praze", // the register and file number, for example "registered in the commercial register kept by ..., file C ..."
+  vatId: "CZ24180149", // optional: leave empty if the company is not a VAT payer
+  representative: "David Podhola", // who represents the company
 };
 
 export const requiredCompanyFields = ["legalName", "email", "address", "registrationId", "register", "representative"] as const;
