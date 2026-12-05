@@ -5,7 +5,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   name: "Eolent",
-  description: "An open-source framework for multi-tenant business applications: backends on .NET and Java (Kotlin), one React kit and a specification that every backend follows.",
+  description: "An open-source framework for multi-tenant business applications: on .NET or Java (Kotlin), with one React kit and a specification that every backend follows.",
   codeRepository: "https://github.com/eolent/eolent",
   programmingLanguage: ["C#", "Kotlin", "TypeScript"],
   license: "https://www.apache.org/licenses/LICENSE-2.0",
@@ -26,7 +26,7 @@ const jsonLd = {
     </div>
     <h1 class="mt-5 text-4xl sm:text-5xl font-semibold tracking-tight">Eolent</h1>
     <p class="mt-4 max-w-3xl text-xl text-zinc-300 leading-relaxed">
-      An open-source framework for multi-tenant business applications: modules, tenancy, permissions, audit and localization that already work together, on <strong class="text-white">.NET</strong> or on <strong class="text-white">Java</strong> (Kotlin and Spring Boot), with one React kit for both and a specification that every backend follows.
+      An open-source framework for multi-tenant business applications: modules, tenancy, permissions, audit and localization that already work together, on <strong class="text-white">.NET</strong> or <strong class="text-white">Java</strong> (Kotlin), with one React kit for both and a specification that every backend follows.
     </p>
     <div class="mt-8 flex flex-col sm:flex-row gap-3">
       <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/getting-started.md" class="inline-flex justify-center px-5 py-3 rounded-xl bg-white text-zinc-900 hover:bg-zinc-200 font-medium">Get started on .NET</a>
@@ -47,7 +47,7 @@ const jsonLd = {
 
     <h2>What is in the box</h2>
     <ul>
-      <li><strong>Two backends.</strong> On .NET (C# on ASP.NET Core, the reference implementation, with PostgreSQL or SQL Server) and on Java (Kotlin on Spring Boot, with PostgreSQL or MySQL). Both pass the same conformance suite.</li>
+      <li><strong>Two backends.</strong> On .NET (C# on ASP.NET Core, the reference implementation, with PostgreSQL or SQL Server) and on Java (Kotlin on Spring Boot, with PostgreSQL or MySQL). The CI of each runs the same <a href="https://github.com/eolent/eolent/tree/main/conformance">conformance suite</a> against it.</li>
       <li><strong>The kernel and modules.</strong> Modules with explicit boundaries and a manifest, tenant isolation, versioned entities, a transactional outbox and events, problem-details errors. Platform modules for identity and permissions, tenants, audit and localization, on both backends; parties and invoicing as add-on modules on .NET.</li>
       <li><strong>A React kit.</strong> An admin shell, a themeable component set, an API client over the backend's OpenAPI description, and screens for the platform modules.</li>
       <li><strong>A specification and a conformance suite.</strong> The contract (API conventions, tenancy, permissions, audit, events, localization) is language-neutral, with a black-box test suite that any backend can run.</li>
