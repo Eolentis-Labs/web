@@ -5,9 +5,9 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   name: "Eolent",
-  description: "An open-source framework for multi-tenant business applications: a .NET backend, a React kit and a specification that other backends can follow.",
+  description: "An open-source framework for multi-tenant business applications: on .NET or Java (Kotlin), with one React kit and a specification that every backend follows.",
   codeRepository: "https://github.com/eolent/eolent",
-  programmingLanguage: ["C#", "TypeScript"],
+  programmingLanguage: ["C#", "Kotlin", "TypeScript"],
   license: "https://www.apache.org/licenses/LICENSE-2.0",
   url: "https://eolentislabs.com/eolent/",
   author: { "@type": "Organization", name: "Eolentis Labs", url: "https://eolentislabs.com/" },
@@ -15,7 +15,7 @@ const jsonLd = {
 ---
 <Base
   title="Eolent: open-source framework for multi-tenant business applications"
-  description="Eolent is an open-source framework for multi-tenant business applications: a .NET backend, a React kit and a specification other backends can follow. Alpha."
+  description="Eolent is an open-source framework for multi-tenant business applications on .NET or Java (Kotlin): one React kit and a specification every backend follows. Alpha."
   noindex
   jsonLd={jsonLd}
 >
@@ -26,10 +26,11 @@ const jsonLd = {
     </div>
     <h1 class="mt-5 text-4xl sm:text-5xl font-semibold tracking-tight">Eolent</h1>
     <p class="mt-4 max-w-3xl text-xl text-zinc-300 leading-relaxed">
-      An open-source framework for multi-tenant business applications: modules, tenancy, permissions, audit and localization that already work together, a .NET backend, a React kit, and a specification that other backends can follow.
+      An open-source framework for multi-tenant business applications: modules, tenancy, permissions, audit and localization that already work together, on <strong class="text-white">.NET</strong> or <strong class="text-white">Java</strong> (Kotlin), with one React kit for both and a specification that every backend follows.
     </p>
     <div class="mt-8 flex flex-col sm:flex-row gap-3">
-      <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/getting-started.md" class="inline-flex justify-center px-5 py-3 rounded-xl bg-white text-zinc-900 hover:bg-zinc-200 font-medium">Get started</a>
+      <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/getting-started.md" class="inline-flex justify-center px-5 py-3 rounded-xl bg-white text-zinc-900 hover:bg-zinc-200 font-medium">Get started on .NET</a>
+      <a href="https://github.com/eolent/eolent-kotlin/blob/main/docs/getting-started.md" class="inline-flex justify-center px-5 py-3 rounded-xl bg-white text-zinc-900 hover:bg-zinc-200 font-medium">Get started on Java</a>
       <a href="https://github.com/eolent/eolent" class="inline-flex justify-center px-5 py-3 rounded-xl bg-zinc-900 ring-1 ring-white/10 hover:bg-zinc-800 text-zinc-100">Eolent on GitHub</a>
     </div>
     <p class="mt-4 text-sm text-zinc-400">Apache-2.0. By Eolentis Labs.</p>
@@ -38,7 +39,7 @@ const jsonLd = {
   <div class="prose-eolent max-w-3xl">
     <h2>What the alpha shows</h2>
     <p>
-      A developer, or a coding agent, who knows the commands can go from an empty folder to a multi-tenant application with generated screens, platform administration screens, an audit log, backup and a compose stack. The project's CI checks each of those on a generated application, using a local package feed. The alpha is the first release that is installed from nuget.org and npm.
+      A developer, or a coding agent, who knows the commands can go from an empty folder to a multi-tenant application with generated screens, platform administration screens, an audit log, backup and a compose stack. The project's CI checks each of those on a generated application, using a local package feed. The alpha is installed from nuget.org, Maven Central and npm.
     </p>
     <p>
       It is an alpha: anything may change in any release, there is no outside security review yet, and <a href="/eolent/alpha/">the known limitations</a> are listed.
@@ -46,7 +47,8 @@ const jsonLd = {
 
     <h2>What is in the box</h2>
     <ul>
-      <li><strong>The kernel and modules.</strong> Modules with explicit boundaries and a manifest, tenant isolation, versioned entities, a transactional outbox and events, problem-details errors, on PostgreSQL or SQL Server. Platform modules for identity and permissions, tenants, audit, localization, parties and invoicing.</li>
+      <li><strong>Two backends.</strong> On .NET (C# on ASP.NET Core, the reference implementation, with PostgreSQL or SQL Server) and on Java (Kotlin on Spring Boot, with PostgreSQL or MySQL). The CI of each runs the same <a href="https://github.com/eolent/eolent/tree/main/conformance">conformance suite</a> against it.</li>
+      <li><strong>The kernel and modules.</strong> Modules with explicit boundaries and a manifest, tenant isolation, versioned entities, a transactional outbox and events, problem-details errors. Platform modules for identity and permissions, tenants, audit and localization, on both backends; parties and invoicing as add-on modules on .NET.</li>
       <li><strong>A React kit.</strong> An admin shell, a themeable component set, an API client over the backend's OpenAPI description, and screens for the platform modules.</li>
       <li><strong>A specification and a conformance suite.</strong> The contract (API conventions, tenancy, permissions, audit, events, localization) is language-neutral, with a black-box test suite that any backend can run.</li>
       <li><strong>Tooling for people and agents.</strong> The <code>eolent</code> command line (every command has <code>--dry-run</code> and <code>--json</code>), an MCP server, <code>AGENTS.md</code> and <code>llms.txt</code> in every application and module, and architecture tests that fail the build when a boundary is crossed.</li>
@@ -54,12 +56,19 @@ const jsonLd = {
     </ul>
 
     <h2>The short path</h2>
+    <p>On .NET:</p>
     <pre><code>dotnet new install Eolent.Templates
 dotnet tool install --global Eolent.Cli --prerelease
 eolent new Tickets --web
 cd Tickets</code></pre>
     <p>
       <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/getting-started.md">Getting started</a> continues from there: a local identity provider, the first migration, the host, a sign-in. The <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/tutorial-ticket-tracker.md">ticket-tracker tutorial</a> builds a multi-tenant application on it. You need the .NET SDK 10 and Docker.
+    </p>
+    <p>
+      On Java, the artifacts are on Maven Central (group <code>com.eolentislabs.eolent</code>). <a href="https://github.com/eolent/eolent-kotlin/blob/main/docs/getting-started.md">Getting started on Kotlin and Spring Boot</a> runs the sample host and builds an application. You need JDK 25 and Docker.
+    </p>
+    <p>
+      With Claude Code, the <a href="https://github.com/eolent/eolent-claude-plugin">Eolent plugin</a> creates an application on either backend.
     </p>
 
     <h2>Free, and what that means</h2>
@@ -72,8 +81,9 @@ cd Tickets</code></pre>
       <thead><tr><th>Repository</th><th>What it holds</th></tr></thead>
       <tbody>
         <tr><td><a href="https://github.com/eolent/eolent">eolent/eolent</a></td><td>The specification, the conformance suite, the architecture decisions and the documentation</td></tr>
-        <tr><td><a href="https://github.com/eolent/eolent-dotnet">eolent/eolent-dotnet</a></td><td>The .NET reference implementation: kernel, platform modules, command line and MCP server, templates (<code>Eolent.*</code> on NuGet)</td></tr>
-        <tr><td><a href="https://github.com/eolent/eolent-react">eolent/eolent-react</a></td><td>The React kit (<code>@eolent/*</code> on npm)</td></tr>
+        <tr><td><a href="https://github.com/eolent/eolent-dotnet">eolent/eolent-dotnet</a></td><td>.NET: the C# reference implementation: kernel, platform modules, command line and MCP server, templates (<code>Eolent.*</code> on NuGet)</td></tr>
+        <tr><td><a href="https://github.com/eolent/eolent-kotlin">eolent/eolent-kotlin</a></td><td>Java: the Kotlin and Spring Boot implementation: kernel, platform modules, command line and MCP server (<code>com.eolentislabs.eolent</code> on Maven Central)</td></tr>
+        <tr><td><a href="https://github.com/eolent/eolent-react">eolent/eolent-react</a></td><td>The React kit for both backends (<code>@eolent/*</code> on npm)</td></tr>
       </tbody>
     </table>
     <p>
