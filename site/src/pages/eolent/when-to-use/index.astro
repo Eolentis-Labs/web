@@ -1,0 +1,50 @@
+---
+import Base from "../../../layouts/Base.astro";
+---
+<Base
+  title="When to use Eolent, and when not to"
+  description="What Eolent is good for today, when something else fits better, and how it differs from ASP.NET Core, ABP, Orchard Core, Finbuckle.MultiTenant and Django."
+>
+  <div class="prose-eolent max-w-3xl pt-10">
+    <h1 class="text-4xl font-semibold tracking-tight text-zinc-100">When to use Eolent, and when not to</h1>
+    <p>Eolent is an open-source framework for multi-tenant business applications. It is in <a href="/eolent/alpha/">alpha</a>.</p>
+
+    <h2>It fits when</h2>
+    <ul>
+      <li>You build a business application that several customers share, and each must see only its own data.</li>
+      <li>You want tenancy, permissions, audit and localization to be there from the first day, and checked by a test suite.</li>
+      <li>You work in .NET or in Kotlin on Spring Boot, with a React frontend.</li>
+      <li>You build with a coding agent and want it to work within rules that the build checks.</li>
+    </ul>
+
+    <h2>Choose something else when</h2>
+    <ul>
+      <li>You need a stable version and an upgrade promise now. Anything in an alpha may change.</li>
+      <li>You need an outside security review. Eolent has not had one.</li>
+      <li>You want a content management system.</li>
+      <li>Your application serves one organisation and needs little beyond sign-in. A plain web framework is less to learn.</li>
+      <li>You do not want to run an OpenID Connect identity provider, or have none to use.</li>
+    </ul>
+
+    <h2>Compared with</h2>
+    <p>Checked against each project's own documentation on 10 December 2026. These projects are mature and Eolent is not.</p>
+
+    <h3>Plain ASP.NET Core or Spring Boot</h3>
+    <p>Eolent is built on them. Without it you choose and join tenancy, permissions, audit and admin screens yourself, and you are free to do it your way.</p>
+
+    <h3><a href="https://abp.io/docs/latest">ABP Framework</a></h3>
+    <p>An opinionated framework for business applications on .NET, with built-in multi-tenancy, permissions, audit logging and administration modules. Its repository is under LGPL-3.0, and some modules are in a paid edition. Choose it if you want a long-established .NET framework with ready modules and tooling. Eolent differs in being Apache-2.0, in having a Java backend beside .NET, and in a language-neutral specification with a conformance suite.</p>
+
+    <h3><a href="https://docs.orchardcore.net">Orchard Core</a></h3>
+    <p>A modular, multi-tenant application framework and content management system on ASP.NET Core, under BSD-3-Clause. Choose it when content is the centre of your application.</p>
+
+    <h3><a href="https://github.com/Finbuckle/Finbuckle.MultiTenant">Finbuckle.MultiTenant</a></h3>
+    <p>A .NET library that adds multi-tenancy to an application: tenant resolution, per-tenant settings and data isolation. Choose it when you have an application and need only tenancy. Its source is Apache-2.0; its official packages carry a maintenance fee for revenue-generating use.</p>
+
+    <h3><a href="https://docs.djangoproject.com/">Django</a></h3>
+    <p>A mature web framework for Python with an ORM, migrations, authentication and a generated admin interface. Choose it when you work in Python and tenancy is not central. Its documentation lists no multi-tenancy feature.</p>
+
+    <h2>Next</h2>
+    <p>See <a href="/eolent/">what is in the box</a>, or follow the <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/tutorial-ticket-tracker.md">ticket-tracker tutorial</a>.</p>
+  </div>
+</Base>
