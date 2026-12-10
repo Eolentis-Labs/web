@@ -1,0 +1,58 @@
+---
+// "Not a promise. A receipt." on the front page (plan: eolent/strategy POSSIBLE-NOW-PLAN.md, section 3). Every figure is from a public
+// record: the receipt is run rw9-20261127T225115Z of agent/REPORT.md in eolent/eolent-realworld (the run that passed every verify step;
+// the fastest run failed the secrets scan). The issue states were read on 10 December 2026: re-read them when this changes.
+const run = "https://github.com/eolent/eolent-realworld/tree/main/agent/runs/rw9-20261127T225115Z";
+const records = [
+  { what: "RealWorld, full runs from an empty folder", href: "https://github.com/eolent/eolent-realworld/blob/main/agent/REPORT.md", label: "Report" },
+  { what: "A newcomer's first hour on Kotlin, and what was not done", href: "/eolent/how-it-was-built/#newcomer", label: "Record" },
+  { what: "The tutorial run, every command, recorded on 10 December", href: "/eolent/tutorial/", label: "Watch" },
+  { what: "26 findings from the agent runs, seven issues, five closed", href: "https://github.com/eolent/eolent-dotnet/issues?q=is%3Aissue%20%22RealWorld%20findings%22", label: "Issues" },
+  { what: "Eolent itself: one engineer, 648 pull requests in 22 days", href: "/eolent/how-it-was-built/", label: "How" },
+];
+const line = "flex justify-between gap-4";
+---
+<section id="receipts" class="py-12" aria-labelledby="receipts-h">
+  <div class="flex flex-col lg:flex-row gap-12 lg:items-start">
+    <figure class="lg:w-96 shrink-0 rounded-md bg-zinc-100 text-zinc-900 p-7 font-mono text-sm leading-relaxed lg:-rotate-1 shadow-xl" aria-labelledby="receipt-caption">
+      <p class="text-center font-semibold tracking-widest">EOLENT · BUILD RECEIPT</p>
+      <p id="receipt-caption" class="text-center text-xs text-zinc-600">RealWorld · full run, 27 Nov 2026</p>
+      <hr class="my-3 border-dashed border-zinc-400" />
+      <dl class="space-y-1">
+        <div class={line}><dt>Start</dt><dd>empty folder</dd></div>
+        <div class={line}><dt>Agent</dt><dd>Claude Code</dd></div>
+        <div class={line}><dt>Backend</dt><dd>.NET + React</dd></div>
+        <div class={line}><dt>Time</dt><dd>66 min</dd></div>
+        <div class={line}><dt>Turns</dt><dd>235</dd></div>
+      </dl>
+      <hr class="my-3 border-dashed border-zinc-400" />
+      <dl class="space-y-1">
+        <div class={line}><dt>Oracle</dt><dd>PASS</dd></div>
+        <div class={line}><dt>Conformance</dt><dd>PASS</dd></div>
+        <div class={line}><dt>Playwright</dt><dd>PASS</dd></div>
+        <div class={line}><dt>Independent verify</dt><dd>PASS</dd></div>
+      </dl>
+      <hr class="my-3 border-dashed border-zinc-400" />
+      <div class={`${line} text-base font-semibold`}><span>MODEL USE</span><span>27.17 USD</span></div>
+      <p class="mt-2 text-center text-xs text-zinc-600">people's time not included · <a class="underline underline-offset-2" href={run}>transcript public</a></p>
+    </figure>
+
+    <div class="flex-1">
+      <h2 id="receipts-h" class="text-3xl sm:text-4xl font-semibold tracking-tight">Not a promise. A receipt.</h2>
+      <p class="mt-4 text-lg text-zinc-300 leading-relaxed">
+        "An agent can build it" is easy to say. Each claim here links to its record: the brief the agent got, every turn it took, the tests it had to pass, what it cost, and what it got wrong.
+      </p>
+      <ul class="mt-6 border-t border-white/10">
+        {records.map((r) => (
+          <li class="flex justify-between gap-6 py-3 border-b border-white/10">
+            <span class="text-zinc-100">{r.what}</span>
+            <a class="shrink-0 text-indigo-300 underline underline-offset-2 hover:text-white" href={r.href}>{r.label} →</a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 text-sm text-zinc-500 leading-relaxed">
+        What this does not show: one application, one model and one client; costs are model use only, not people's time; no comparison with another framework or backend has been made; the newcomer run finished one of nine steps without help and failed our protocol.
+      </p>
+    </div>
+  </div>
+</section>

@@ -4,6 +4,7 @@ import { company } from "../data/company";
 import { reviewBotMove } from "../data/review-bot";
 import Agents from "../components/Agents.astro";
 import Databases from "../components/Databases.astro";
+import Receipts from "../components/Receipts.astro";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -39,6 +40,7 @@ const secondary = `${button} bg-zinc-900 ring-1 ring-white/10 hover:bg-zinc-800 
       Alpha · <a class="underline underline-offset-2 hover:text-white" href="/eolent/alpha/">what that means</a>
     </div>
     <h1 class="mt-5 text-5xl sm:text-6xl font-semibold tracking-tight">Eolent</h1>
+    <p class="mt-3 max-w-3xl text-2xl sm:text-3xl font-medium tracking-tight text-white">Business software at agent speed. With a receipt for every step.</p>
     <p class="mt-4 max-w-3xl text-xl text-zinc-300 leading-relaxed">
       An open-source framework for multi-tenant business applications: modules, tenancy, permissions, audit and localization that already work together, on <strong class="text-white">.NET</strong> or <strong class="text-white">Java</strong> (Kotlin), with one React kit. <a class="underline underline-offset-4 hover:text-white" href="#agents">Built agent-first</a>, with an MCP server.
     </p>
@@ -49,6 +51,8 @@ const secondary = `${button} bg-zinc-900 ring-1 ring-white/10 hover:bg-zinc-800 
     </div>
     <p class="mt-4 text-sm text-zinc-400">Apache-2.0. By Eolentis Labs. <a class="underline underline-offset-2 hover:text-white" href="/eolent/">More about Eolent</a></p>
   </section>
+
+  <Receipts />
 
   <div class="prose-eolent">
     <Agents />
