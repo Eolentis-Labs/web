@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Agents from "../../components/Agents.astro";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -50,9 +51,11 @@ const jsonLd = {
       <li><strong>The kernel and modules.</strong> Modules with explicit boundaries and a manifest, tenant isolation, versioned entities, a transactional outbox and events, problem-details errors. Platform modules for identity and permissions, tenants, audit and localization, on both backends; parties and invoicing as add-on modules on .NET.</li>
       <li><strong>A React kit.</strong> An admin shell, a themeable component set, an API client over the backend's OpenAPI description, and screens for the platform modules.</li>
       <li><strong>A specification and a conformance suite.</strong> The contract (API conventions, tenancy, permissions, audit, events, localization) is language-neutral, with a black-box test suite that any backend can run.</li>
-      <li><strong>Tooling for people and agents.</strong> The <code>eolent</code> command line (every command has <code>--dry-run</code> and <code>--json</code>), an MCP server, <code>AGENTS.md</code> and <code>llms.txt</code> in every application and module, and architecture tests that fail the build when a boundary is crossed.</li>
+      <li><strong>Tooling.</strong> The <code>eolent</code> command line, an MCP server and architecture tests; <a href="#agents">built agent-first</a>.</li>
       <li><strong>A deployment kit</strong> in the generated application: an image, a compose stack, backup and restore scripts.</li>
     </ul>
+
+    <Agents />
 
     <h2>The short path</h2>
     <p>On .NET:</p>
@@ -65,9 +68,6 @@ cd Tickets</code></pre>
     </p>
     <p>
       On Java, the artifacts are on Maven Central (group <code>com.eolentislabs.eolent</code>). <a href="https://github.com/eolent/eolent-kotlin/blob/main/docs/getting-started.md">Getting started on Kotlin and Spring Boot</a> runs the sample host and builds an application. You need JDK 25 and Docker.
-    </p>
-    <p>
-      With Claude Code, the <a href="https://github.com/eolent/eolent-claude-plugin">Eolent plugin</a> creates an application on either backend.
     </p>
 
     <h2>Free, and what that means</h2>

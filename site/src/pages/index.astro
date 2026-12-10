@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { company } from "../data/company";
 import { reviewBotMove } from "../data/review-bot";
+import Agents from "../components/Agents.astro";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -19,7 +20,7 @@ const secondary = `${button} bg-zinc-900 ring-1 ring-white/10 hover:bg-zinc-800 
 ---
 <Base
   title="Eolentis Labs: Eolent, open-source framework for business applications"
-  description="Eolent is an open-source framework for multi-tenant business applications on .NET or Java (Kotlin). Eolentis Labs also makes Review Bot, AI code review."
+  description="Eolent is an open-source, agent-first framework with an MCP server, for multi-tenant business applications on .NET or Java (Kotlin). By Eolentis Labs, makers of Review Bot."
   jsonLd={jsonLd}
 >
   <!-- Links to sections of the old front page, which was about Review Bot. -->
@@ -38,7 +39,7 @@ const secondary = `${button} bg-zinc-900 ring-1 ring-white/10 hover:bg-zinc-800 
     </div>
     <h1 class="mt-5 text-5xl sm:text-6xl font-semibold tracking-tight">Eolent</h1>
     <p class="mt-4 max-w-3xl text-xl text-zinc-300 leading-relaxed">
-      An open-source framework for multi-tenant business applications: modules, tenancy, permissions, audit and localization that already work together, on <strong class="text-white">.NET</strong> or <strong class="text-white">Java</strong> (Kotlin), with one React kit.
+      An open-source framework for multi-tenant business applications: modules, tenancy, permissions, audit and localization that already work together, on <strong class="text-white">.NET</strong> or <strong class="text-white">Java</strong> (Kotlin), with one React kit. <a class="underline underline-offset-4 hover:text-white" href="#agents">Built agent-first</a>, with an MCP server.
     </p>
     <div class="mt-8 flex flex-col sm:flex-row gap-3">
       <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/getting-started.md" class={primary}>Get started on .NET</a>
@@ -49,6 +50,8 @@ const secondary = `${button} bg-zinc-900 ring-1 ring-white/10 hover:bg-zinc-800 
   </section>
 
   <div class="prose-eolent">
+    <Agents />
+
     <h2>The short path on .NET</h2>
     <pre><code>dotnet new install Eolent.Templates
 dotnet tool install --global Eolent.Cli --prerelease
@@ -73,8 +76,8 @@ cd Tickets</code></pre>
         <p>An admin shell, a themeable component set, an API client and screens for the platform modules.</p>
       </div>
       <div class={card}>
-        <h3 class="!mt-0">For people and agents</h3>
-        <p>The <code>eolent</code> command line, an MCP server, <code>AGENTS.md</code> and <code>llms.txt</code>, and a <a href="https://github.com/eolent/eolent-claude-plugin">plugin for Claude Code</a>.</p>
+        <h3 class="!mt-0">A specification</h3>
+        <p>API conventions, tenancy, permissions, audit and localization are written down, so another backend can follow the same contract.</p>
       </div>
     </div>
 
