@@ -11,6 +11,10 @@
 - [eolent-kotlin](https://github.com/eolent/eolent-kotlin): the Java backend, Kotlin and Spring Boot
 - [eolent-react](https://github.com/eolent/eolent-react): the React kit for both backends
 
+## Review Bot
+
+- [Review Bot](https://eolentislabs.com/review-bot/): AI code review of pull requests; a commercial product
+
 ## Company
 
 - [About](https://eolentislabs.com/about/)

@@ -1,0 +1,54 @@
+---
+import Base from "../../layouts/Base.astro";
+import { company } from "../../data/company";
+import { reviewBotMove } from "../../data/review-bot";
+---
+<Base
+  title="Review Bot: AI code review for the codebases you already have"
+  description="Review Bot reviews pull requests on GitHub, Bitbucket Server and self-managed GitLab, and from Jenkins, against a repository's own conventions."
+>
+  <div class="prose-eolent max-w-3xl pt-10">
+    <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight text-zinc-100">Review Bot</h1>
+    <p class="!text-xl">AI code review for the codebases you already have.</p>
+    <p>
+      Review Bot reviews pull requests on GitHub, Bitbucket Server and self-managed GitLab. A review is started by the code host or by a Jenkins stage. It is a commercial product by Eolentis Labs.
+    </p>
+    <p>{reviewBotMove}</p>
+
+    <h2 id="review">What a review gives you</h2>
+    <ul>
+      <li>Findings with a severity, the file and lines, an explanation and, where it can, a suggested fix.</li>
+      <li>On GitHub, a check and a review with inline comments. On Bitbucket Server and GitLab, one comment on the pull request that gathers the findings.</li>
+      <li>A limit on automatic reviews per pull request, and another round when you ask for it.</li>
+      <li>On GitHub, it waits for the other checks and skips the review when CI has failed.</li>
+      <li>The repository's own instructions, in <code>.reviewbot.yaml</code>, and shared standards repositories.</li>
+      <li>A memory per repository, updated after merges.</li>
+      <li>A coverage gate that your pipeline calls after the tests.</li>
+    </ul>
+
+    <h2 id="how">How a review runs</h2>
+    <ul>
+      <li>A pull request is opened or updated, or a pipeline calls Review Bot.</li>
+      <li>It takes the diff and reads the code around it.</li>
+      <li>It applies the repository's instructions and what it remembers.</li>
+      <li>It filters the findings and posts them on the pull request.</li>
+    </ul>
+
+    <h2 id="rag">Chat about your code</h2>
+    <p>A chat that answers questions about an indexed codebase. The index is kept in PostgreSQL.</p>
+
+    <h2 id="agents">Fix agents</h2>
+    <p>Agent tasks that write code, such as missing tests or a fix for a finding. A task runs on an agent node on your own machine or in a cloud sandbox.</p>
+
+    <h2 id="security">Security and deployment</h2>
+    <ul>
+      <li>It runs as a set of containers with Docker Compose.</li>
+      <li>Reviews use a model behind an OpenAI-compatible endpoint, which whoever runs the service chooses.</li>
+      <li>Data of different customers is kept apart by tenant.</li>
+    </ul>
+    <p>Ask us about running it on your own server.</p>
+
+    <h2 id="contact">Talk to us</h2>
+    <p>See a real review on your own code: write to <a href={`mailto:${company.email}`}>{company.email}</a>.</p>
+  </div>
+</Base>

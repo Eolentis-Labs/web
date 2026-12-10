@@ -35,11 +35,8 @@ jobs:
       - name: Check
         working-directory: site
         run: npm run check
-      - name: Add the pages that are not built by Astro
-        # `/` is the hand-written index.html at the root of the repository until the front page is reworked.
-        run: |
-          cp index.html site/dist/index.html
-          cp CNAME site/dist/CNAME
+      - name: Add the domain file
+        run: cp CNAME site/dist/CNAME
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist

@@ -1,5 +1,4 @@
-// Checks the built site in site/dist: head tags, noindex on the Eolent pages (until the public launch),
-// links between pages, no third-party scripts, and the claims that must not appear (the claims register of the
+// Checks the built site in site/dist: head tags, links between pages, no third-party scripts, and the claims that must not appear (the claims register of the
 // marketing plan). Run after `npm run build`. Exit code 1 lists every problem.
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, relative, resolve, dirname, sep } from "node:path";
@@ -15,11 +14,9 @@ const rel = (f) => relative(dist, f).split(sep).join("/");
 const problems = [];
 const fail = (page, msg) => problems.push(`${page}: ${msg}`);
 
-// The front page is copied from the repository root by the deploy workflow, so it is not in dist.
 const external = (u) => /^(https?:)?\/\//.test(u) || u.startsWith("mailto:");
 const urlPath = (p) => "/" + rel(p).replace(/index\.html$/, "");
 const known = new Set(pages.map(urlPath));
-known.add("/");
 
 // Phrases that the claims register keeps out of every page until their moment.
 const forbidden = [
@@ -43,7 +40,6 @@ for (const f of pages) {
   if (!/<link rel="canonical" href="https:\/\/eolentislabs\.com\//.test(html)) fail(page, "no canonical URL on https://eolentislabs.com");
   if (!/property="og:image"/.test(html)) fail(page, "no Open Graph image");
   if (!/<html lang="/.test(html)) fail(page, "no lang attribute");
-  if (urlPath(f).startsWith("/eolent/") && !/<meta name="robots" content="noindex"/.test(html)) fail(page, "an Eolent page must be noindex until the public launch");
   if (/<script[^>]+src=/.test(html)) fail(page, "loads an external script");
   if (/<link[^>]+rel="stylesheet"[^>]+href="https?:/.test(html)) fail(page, "loads an external stylesheet");
   for (const [re, why] of forbidden) if (re.test(text)) fail(page, why);
@@ -61,7 +57,6 @@ for (const f of pages) {
 const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
 for (const m of sitemap.matchAll(/<loc>https:\/\/eolentislabs\.com([^<]*)<\/loc>/g)) {
   if (!known.has(m[1])) fail("sitemap.xml", `${m[1]} does not exist`);
-  if (m[1].startsWith("/eolent/")) fail("sitemap.xml", `${m[1]} is noindex but listed`);
 }
 
 if (problems.length) { console.error(`${problems.length} problem(s):\n- ` + problems.join("\n- ")); process.exit(1); }
