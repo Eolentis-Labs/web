@@ -1,0 +1,105 @@
+---
+import Base from "../layouts/Base.astro";
+import { company } from "../data/company";
+import { reviewBotMove } from "../data/review-bot";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: company.displayName,
+  legalName: company.legalName,
+  url: "https://eolentislabs.com/",
+  email: company.email,
+  sameAs: ["https://github.com/eolent", "https://github.com/Eolentis-Labs"],
+};
+const card = "rounded-2xl bg-zinc-900 ring-1 ring-white/10 p-5";
+const button = "inline-flex justify-center px-5 py-3 rounded-xl";
+const primary = `${button} bg-white text-zinc-900 hover:bg-zinc-200 font-medium`;
+const secondary = `${button} bg-zinc-900 ring-1 ring-white/10 hover:bg-zinc-800 text-zinc-100`;
+---
+<Base
+  title="Eolentis Labs: Eolent, open-source framework for business applications"
+  description="Eolent is an open-source framework for multi-tenant business applications on .NET or Java (Kotlin). Eolentis Labs also makes Review Bot, AI code review."
+  jsonLd={jsonLd}
+>
+  <!-- Links to sections of the old front page, which was about Review Bot. -->
+  <script is:inline>
+    (() => {
+      const old = { "#review": "#review", "#how": "#how", "#rag": "#rag", "#agents": "#agents", "#security": "#security", "#pricing": "#contact" };
+      const target = old[location.hash];
+      if (target) location.replace("/review-bot/" + target);
+    })();
+  </script>
+
+  <section class="pt-10 pb-10">
+    <div class="inline-flex items-center gap-2 rounded-full bg-zinc-900 ring-1 ring-white/10 px-3 py-1 text-xs text-zinc-300">
+      <span class="h-2 w-2 rounded-full bg-amber-400" aria-hidden="true"></span>
+      Alpha · <a class="underline underline-offset-2 hover:text-white" href="/eolent/alpha/">what that means</a>
+    </div>
+    <h1 class="mt-5 text-5xl sm:text-6xl font-semibold tracking-tight">Eolent</h1>
+    <p class="mt-4 max-w-3xl text-xl text-zinc-300 leading-relaxed">
+      An open-source framework for multi-tenant business applications: modules, tenancy, permissions, audit and localization that already work together, on <strong class="text-white">.NET</strong> or <strong class="text-white">Java</strong> (Kotlin), with one React kit.
+    </p>
+    <div class="mt-8 flex flex-col sm:flex-row gap-3">
+      <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/getting-started.md" class={primary}>Get started on .NET</a>
+      <a href="https://github.com/eolent/eolent-kotlin/blob/main/docs/getting-started.md" class={primary}>Get started on Java</a>
+      <a href="https://github.com/eolent/eolent" class={secondary}>Eolent on GitHub</a>
+    </div>
+    <p class="mt-4 text-sm text-zinc-400">Apache-2.0. By Eolentis Labs. <a class="underline underline-offset-2 hover:text-white" href="/eolent/">More about Eolent</a></p>
+  </section>
+
+  <div class="prose-eolent">
+    <h2>The short path on .NET</h2>
+    <pre><code>dotnet new install Eolent.Templates
+dotnet tool install --global Eolent.Cli --prerelease
+eolent new Tickets --web
+cd Tickets</code></pre>
+    <p>
+      Then follow <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/getting-started.md">getting started</a> or the <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/tutorial-ticket-tracker.md">ticket-tracker tutorial</a>. On Java, start with <a href="https://github.com/eolent/eolent-kotlin/blob/main/docs/getting-started.md">getting started on Kotlin and Spring Boot</a>.
+    </p>
+
+    <h2>What you get</h2>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class={card}>
+        <h3 class="!mt-0">Two backends, one suite</h3>
+        <p>C# on ASP.NET Core with PostgreSQL or SQL Server, and Kotlin on Spring Boot with PostgreSQL or MySQL. The CI of each runs the same <a href="https://github.com/eolent/eolent/tree/main/conformance">conformance suite</a>.</p>
+      </div>
+      <div class={card}>
+        <h3 class="!mt-0">Kernel and modules</h3>
+        <p>Modules with explicit boundaries, tenant isolation, events, and platform modules for identity and permissions, tenants, audit and localization.</p>
+      </div>
+      <div class={card}>
+        <h3 class="!mt-0">React kit</h3>
+        <p>An admin shell, a themeable component set, an API client and screens for the platform modules.</p>
+      </div>
+      <div class={card}>
+        <h3 class="!mt-0">For people and agents</h3>
+        <p>The <code>eolent</code> command line, an MCP server, <code>AGENTS.md</code> and <code>llms.txt</code>, and a <a href="https://github.com/eolent/eolent-claude-plugin">plugin for Claude Code</a>.</p>
+      </div>
+    </div>
+
+    <h2>Built with Eolent</h2>
+    <div class={card}>
+      <h3 class="!mt-0"><a href="https://github.com/eolent/eolent-branchyard">Branchyard</a></h3>
+      <p>On-demand environments to test open pull requests of several projects together. Open source, built on Eolent. In development.</p>
+    </div>
+
+    <h2>Review Bot</h2>
+    <p>AI code review for the codebases you already have.</p>
+    <ul>
+      <li>Reviews pull requests on GitHub, Bitbucket Server and self-managed GitLab, and from Jenkins pipelines.</li>
+      <li>Follows the conventions a repository writes down, and remembers what earlier reviews settled.</li>
+      <li>A commercial product.</li>
+    </ul>
+    <p><a href="/review-bot/">About Review Bot</a> · <a href={`mailto:${company.email}`}>Talk to us</a></p>
+    <p>{reviewBotMove}</p>
+
+    <h2>Free and commercial</h2>
+    <p>
+      Eolent itself has no commercial offering yet. Review Bot is a commercial product. <a href="https://github.com/eolent/eolent/blob/main/docs/free-and-commercial.md">What is free and what Eolentis Labs may offer</a> says where the line is.
+    </p>
+
+    <h2 id="contact">Contact</h2>
+    <p><a href={`mailto:${company.email}`}>{company.email}</a>, or see the <a href="/contact/">contact page</a>.</p>
+  </div>
+</Base>
