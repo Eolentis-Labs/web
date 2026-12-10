@@ -7,6 +7,7 @@
 - [Eolent](https://eolentislabs.com/eolent/): what it is and the short path to try it (alpha)
 - [An application a coding agent built](https://github.com/eolent/eolent-realworld): brief, transcripts, costs and verification of the RealWorld runs
 - [Watch the tutorial run](https://eolentislabs.com/eolent/tutorial/): a terminal recording of the .NET tutorial
+- [How Eolent was built](https://eolentislabs.com/eolent/how-it-was-built/): one engineer with coding agents in 22 days, why that is not a single point of failure, and a newcomer's first hour
 - [When to use Eolent](https://eolentislabs.com/eolent/when-to-use/): when it fits, when not, and comparisons
 - [Alpha status](https://eolentislabs.com/eolent/alpha/): what may break and the known limitations
 - [Hub repository](https://github.com/eolent/eolent): specification, conformance suite, architecture decisions, documentation; its llms.txt indexes the documents

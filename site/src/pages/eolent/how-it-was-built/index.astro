@@ -1,0 +1,110 @@
+---
+import Base from "../../../layouts/Base.astro";
+// Figures counted on 10 December 2026: merged pull requests with `gh pr list --state merged` per repository, public repositories with
+// `gh repo list eolent --visibility public`, dates from GitHub and the package registries. Re-count them when this page changes.
+const counted = "10 December 2026";
+const card = "rounded-2xl bg-zinc-900 ring-1 ring-white/10 p-5";
+const timeline = [
+  ["18 Nov", "The specification: tenancy, permissions, audit, events and localization, with a conformance suite."],
+  ["20 Nov", "The .NET reference implementation and the React kit start."],
+  ["27 Nov", "A coding agent builds RealWorld on Eolent from an empty folder, in about an hour per run."],
+  ["1 Dec", "The first alpha on nuget.org and npm."],
+  ["1 Dec", "The Kotlin and Spring Boot backend starts, from the specification."],
+  ["3 Dec", "The Kotlin backend on Maven Central."],
+  ["10 Dec", "Jobs, webhooks, secret settings and add-on modules on both backends."],
+];
+const steps = [
+  "Create an application on Kotlin with its web project.",
+  "Start the local identity provider and sign in as the prepared administrator.",
+  "Add a second tenant with a user in it, and show that the tenants are isolated.",
+  "Add a module with tickets and comments, with permissions.",
+  "Generate the screens; sign in, create a ticket and a comment.",
+  "Add a user with only the read permission; creating must be refused or hidden.",
+  "Find the audit entry of the ticket's creation.",
+  "Make the tests and the conformance suite pass.",
+  "Deploy to a test server and repeat step 5.",
+];
+---
+<Base
+  title="How Eolent was built: one engineer and coding agents"
+  description="Eolent's specification, two backends, React kit, command line, MCP server and add-ons were built in 22 days by one engineer working with coding agents. The record."
+>
+  <section class="pt-10 pb-4">
+    <div class="flex flex-col lg:flex-row lg:items-end gap-8">
+      <div class="max-w-3xl">
+        <p class="text-sm font-semibold uppercase tracking-wider text-indigo-300">Eolent is its own demo</p>
+        <h1 class="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight">Built the way it asks you to build</h1>
+        <p class="mt-4 text-xl text-zinc-300 leading-relaxed">
+          The specification, two backends, a React kit, a command line, an MCP server and add-on modules were built by one engineer with coding agents, under the same rules Eolent gives your agent: written plans, reviewed pull requests, tests that fail fast.
+        </p>
+      </div>
+      <div class="lg:ml-auto lg:text-right">
+        <p class="text-7xl font-semibold tracking-tight text-white">22</p>
+        <p class="text-zinc-400">days, 18 November to 10 December 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8" aria-labelledby="timeline">
+    <h2 id="timeline" class="text-2xl font-semibold">Timeline</h2>
+    <ol class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {timeline.map(([date, what]) => (
+        <li class={card}>
+          <p class="text-sm font-semibold text-indigo-300">{date}</p>
+          <p class="mt-2 text-zinc-200 leading-relaxed">{what}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="py-8" aria-labelledby="figures">
+    <h2 id="figures" class="text-2xl font-semibold">In figures</h2>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class={card}><p class="text-4xl font-semibold text-white">648</p><p class="mt-1 text-sm text-zinc-400">merged pull requests in <a class="underline underline-offset-2 hover:text-white" href="https://github.com/eolent/eolent">eolent</a>, <a class="underline underline-offset-2 hover:text-white" href="https://github.com/eolent/eolent-dotnet">eolent-dotnet</a>, <a class="underline underline-offset-2 hover:text-white" href="https://github.com/eolent/eolent-kotlin">eolent-kotlin</a> and <a class="underline underline-offset-2 hover:text-white" href="https://github.com/eolent/eolent-react">eolent-react</a></p></div>
+      <div class={card}><p class="text-4xl font-semibold text-white">19</p><p class="mt-1 text-sm text-zinc-400">public repositories: kernel, kits, add-on modules and tools</p></div>
+      <div class={card}><p class="text-4xl font-semibold text-white">2</p><p class="mt-1 text-sm text-zinc-400">backends, .NET and Java (Kotlin), behind one contract and one React kit</p></div>
+      <div class={card}><p class="text-4xl font-semibold text-white">1</p><p class="mt-1 text-sm text-zinc-400">engineer, working with coding agents</p></div>
+    </div>
+    <p class="mt-3 text-sm text-zinc-500">Counted on {counted}.</p>
+  </section>
+
+  <section class="py-8" aria-labelledby="spof">
+    <h2 id="spof" class="text-2xl font-semibold">Why one engineer is not a single point of failure</h2>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class={card}><h3 class="font-semibold text-white">Yours to fork</h3><p class="mt-2 text-sm text-zinc-400 leading-relaxed">Apache-2.0. Anyone can take the code and carry on, in a commercial product too.</p></div>
+      <div class={card}><h3 class="font-semibold text-white">The contract is written down</h3><p class="mt-2 text-sm text-zinc-400 leading-relaxed">A public <a class="underline underline-offset-2 hover:text-white" href="https://github.com/eolent/eolent/tree/main/spec">specification</a> and a black-box conformance suite: another team can check any implementation against it.</p></div>
+      <div class={card}><h3 class="font-semibold text-white">Already implemented twice</h3><p class="mt-2 text-sm text-zinc-400 leading-relaxed">The CI of both backends, .NET and Kotlin, runs the same conformance suite.</p></div>
+      <div class={card}><h3 class="font-semibold text-white">Decisions in the open</h3><p class="mt-2 text-sm text-zinc-400 leading-relaxed">The <a class="underline underline-offset-2 hover:text-white" href="https://github.com/eolent/eolent/tree/main/docs/adr">architecture decisions</a> and every pull request of the public repositories are on GitHub.</p></div>
+    </div>
+    <p class="mt-5 max-w-3xl text-zinc-400 leading-relaxed">
+      Small teams running on agents are becoming a pattern: the three founders of heyyyy run their company with a fleet of AI agents, organised as departments in Slack, from marketing to engineering (Kenshi Arasaki, <a class="underline underline-offset-2 hover:text-white" href="https://x.com/arasakik/status/2128980687449702489">on X, 4 December 2026</a>; self-reported).
+    </p>
+  </section>
+
+  <section id="newcomer" class="py-8" aria-labelledby="newcomer-h">
+    <div class="prose-eolent max-w-3xl">
+      <h2 id="newcomer-h" class="text-2xl font-semibold text-zinc-100">A newcomer's first hour</h2>
+      <p>On 7 December 2026 a developer who had not used Eolent before tried it on Kotlin, on a Mac, with Claude Code in the Claude desktop app and the Eolent plugin. They had nine steps and a hard stop after 64 minutes.</p>
+      <ol>
+        {steps.map((s) => <li>{s}</li>)}
+      </ol>
+      <h3 class="text-lg font-semibold text-zinc-100">What was done</h3>
+      <p>An application with sign-in, a module of two related records (tickets and their comments) with its screens, and a read-only user who could read but was refused when creating. The application's tests passed.</p>
+      <h3 class="text-lg font-semibold text-zinc-100">What was not</h3>
+      <p>No second tenant in the running application, no check of the audit entry, no deploy. Only the first step was done without help: Claude wrote by hand what the generator lacked, and the developer had to ask how to sign in and how to add a user. The conformance suite was not run.</p>
+      <h3 class="text-lg font-semibold text-zinc-100">The verdict</h3>
+      <p>By our own test protocol, a <strong class="text-white">fail</strong>: three steps were not done, and the run used the desktop app instead of the command line the protocol asks for. Our own verdict as observers: usable while being improved.</p>
+      <h3 class="text-lg font-semibold text-zinc-100">What we changed afterwards</h3>
+      <p>The generators on both backends and in the web kit now handle a field with a few fixed values, the children of a record on its detail screen, a required reference and a reference shown by name. The local identity provider got a script that copies a test password and one that adds a user; the web template got a lock file and the right port for Kotlin. The next run, after a release, needs a new developer: one who has not seen Eolent.</p>
+      <p><strong class="text-white">Try the same steps yourself:</strong> <a href="/eolent/tutorial/">watch the tutorial run</a>, then follow getting started on <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/getting-started.md">.NET</a> or <a href="https://github.com/eolent/eolent-kotlin/blob/main/docs/getting-started.md">Java</a>.</p>
+    </div>
+  </section>
+
+  <section class="py-8">
+    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+      <a href="https://github.com/eolent" class="inline-flex justify-center px-5 py-3 rounded-xl bg-white text-zinc-900 hover:bg-zinc-200 font-medium">See the code and its history</a>
+      <a href="https://github.com/eolent/eolent-realworld" class="inline-flex justify-center px-5 py-3 rounded-xl bg-zinc-900 ring-1 ring-white/10 hover:bg-zinc-800 text-zinc-100">The RealWorld agent runs</a>
+    </div>
+    <p class="mt-4 text-sm text-zinc-500">Eolent is in <a class="underline underline-offset-2 hover:text-white" href="/eolent/alpha/">alpha</a>: anything may change. Counts taken on {counted}.</p>
+  </section>
+</Base>
