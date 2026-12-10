@@ -14,15 +14,16 @@ import Base from "../../../layouts/Base.astro";
     <ul>
       <li>Versions are <code>0.x.y-alpha.N</code>. Anything may change in any release.</li>
       <li>Every breaking change is recorded in the changelog of each backend (<a href="https://github.com/eolent/eolent-dotnet/blob/main/CHANGELOG.md">.NET</a>, <a href="https://github.com/eolent/eolent-kotlin/blob/main/CHANGELOG.md">Java</a>), and a change that needs work from you has upgrade notes. There is no promise of advance notice while the version is alpha.</li>
-      <li>While there is no stable release, every alpha is published under npm's <code>latest</code> tag, so a plain install gets the newest alpha.</li>
+      <li>While there is no stable release, every alpha of the <code>@eolent/*</code> packages is published under npm's <code>latest</code> tag, so a plain install gets the newest alpha.</li>
       <li>The generated code is yours; a release lists what changed in what the generators write.</li>
       <li>Do not build something you want to keep on an alpha without reading the stability page first.</li>
     </ul>
 
     <h2>Known limitations</h2>
+    <p>This list and its figures are for the .NET backend.</p>
     <ul>
-      <li><strong>Conformance.</strong> The specification's suite as the .NET CI runs it: 47 pass, 0 fail, 17 skipped against the tutorial's multi-tenant application, and 36 pass, 0 fail, 20 skipped against a single-tenant one. The suite skips a test whose principal, capability or deployment the application does not have.</li>
-      <li><strong>Tenant existence.</strong> A caller without a token can test whether a tenant slug exists. The specification accepts this: slugs appear in host names.</li>
+      <li><strong>Conformance.</strong> The specification's suite as the .NET CI runs it: 47 pass, 0 fail, 17 skipped against <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/tutorial-ticket-tracker.md">the tutorial's multi-tenant application</a>, and 36 pass, 0 fail, 20 skipped against <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/single-deployment.md">a single-tenant one</a>. The suite grows with the specification, so the totals differ between releases. The suite skips a test whose principal, capability or deployment the application does not have.</li>
+      <li><strong>Tenant existence.</strong> A caller without a token can learn whether a tenant slug or id exists. The <a href="https://github.com/eolent/eolent/blob/main/spec/tenancy.md">specification</a> accepts this: slugs are public because they appear in host names, ids are unguessable UUIDs, and tenant existence is not guaranteed to be secret from anonymous callers.</li>
       <li><strong>Background work.</strong> The outbox is delivered by an in-process dispatcher. Scheduled work needs the jobs module, which an application adds.</li>
       <li><strong>Screens.</strong> The platform has screens for identity, tenants, the audit log, settings, jobs and webhooks. There is no files module.</li>
       <li><strong>Documentation.</strong> There is no documentation site yet: the documents are in the repositories.</li>
