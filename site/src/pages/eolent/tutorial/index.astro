@@ -1,0 +1,29 @@
+---
+import Base from "../../../layouts/Base.astro";
+---
+<Base
+  title="Watch the Eolent tutorial run"
+  description="A recording of the Eolent .NET tutorial run in a terminal, command by command, the way our CI runs it."
+>
+  <link rel="stylesheet" href="/vendor/asciinema-player/asciinema-player.css" />
+  <div class="prose-eolent max-w-4xl pt-10">
+    <h1 class="text-4xl font-semibold tracking-tight text-zinc-100">Watch the tutorial run</h1>
+    <p>A terminal recording of the <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/tutorial-ticket-tracker.md">ticket-tracker tutorial</a> for .NET, with the two pages before and after it: getting started, and a single-tenant deployment. It runs every command that the pages mark as run, in order, against a local identity provider, and checks the output the pages show. Eolent is in <a href="/eolent/alpha/">alpha</a>.</p>
+    <div id="player" class="my-8"></div>
+    <noscript><p>The player needs JavaScript. The recording is a plain text file: <a href="/recordings/eolent-tutorial.cast">eolent-tutorial.cast</a>.</p></noscript>
+
+    <h2>What the recording is, and is not</h2>
+    <ul>
+      <li>It is a real run of version <code>0.2.0-alpha.7</code> on one Mac, recorded on 10 December 2026. Waits for downloads and builds are cut to two seconds each, so it does not show how long a run takes.</li>
+      <li>It is the run that our CI makes, with each command shown. Parts of the pages that need a browser, a clone of the hub or a second terminal are described in the written tutorial and not run here.</li>
+      <li>The text is selectable and the file is open: <a href="/recordings/eolent-tutorial.cast">download the recording</a> and play it with <code>asciinema play</code>.</li>
+    </ul>
+    <p>Prefer to read? Start with <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/getting-started.md">getting started</a>. The player is <a href="https://github.com/asciinema/asciinema-player">asciinema-player</a> (Apache-2.0), served from this site: nothing is loaded from another host.</p>
+  </div>
+  <script is:inline src="/vendor/asciinema-player/asciinema-player.min.js"></script>
+  <script is:inline>
+    AsciinemaPlayer.create("/recordings/eolent-tutorial.cast", document.getElementById("player"), {
+      idleTimeLimit: 2, fit: "width", theme: "asciinema", poster: "npt:0:03", preload: true
+    });
+  </script>
+</Base>

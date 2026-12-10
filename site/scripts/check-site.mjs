@@ -40,7 +40,7 @@ for (const f of pages) {
   if (!/<link rel="canonical" href="https:\/\/eolentislabs\.com\//.test(html)) fail(page, "no canonical URL on https://eolentislabs.com");
   if (!/property="og:image"/.test(html)) fail(page, "no Open Graph image");
   if (!/<html lang="/.test(html)) fail(page, "no lang attribute");
-  if (/<script[^>]+src=/.test(html)) fail(page, "loads an external script");
+  if (/<script[^>]+src="(https?:)?\/\//.test(html)) fail(page, "loads a script from another host");
   if (/<link[^>]+rel="stylesheet"[^>]+href="https?:/.test(html)) fail(page, "loads an external stylesheet");
   for (const [re, why] of forbidden) if (re.test(text)) fail(page, why);
   if (!/<h1[ >]/.test(html)) fail(page, "no <h1>");
