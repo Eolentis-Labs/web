@@ -1,0 +1,38 @@
+---
+// What the site says about building with coding agents. Used by the front page and /eolent/, so that the
+// figures and their limits are written once.
+const card = "rounded-2xl bg-zinc-900 ring-1 ring-white/10 p-5";
+---
+<h2 id="agents">Built agent-first</h2>
+<p>
+  Eolent is designed so that a coding agent can build with it, and so that you can check what it built. It comes with its own <strong class="text-white">MCP server</strong>.
+</p>
+<div class="grid gap-4 sm:grid-cols-2">
+  <div class={card}>
+    <h3 class="!mt-0">MCP server</h3>
+    <p><code>eolent mcp</code> lets an agent list modules, search and read the documentation, and add modules and entities as tools, instead of guessing. The commands behind it take <code>--dry-run</code> and <code>--json</code>.</p>
+  </div>
+  <div class={card}>
+    <h3 class="!mt-0">The agent can read the rules</h3>
+    <p><code>AGENTS.md</code> in every application and module, <code>llms.txt</code> indexes, module manifests and a language-neutral specification.</p>
+  </div>
+  <div class={card}>
+    <h3 class="!mt-0">Mistakes fail fast</h3>
+    <p>Architecture tests break the build when a module boundary is crossed, and the conformance suite checks the contract from outside.</p>
+  </div>
+  <div class={card}>
+    <h3 class="!mt-0">An agent is not a shared key</h3>
+    <p>An agent signs in as itself, for a named user, and the audit log records whom it acted for.</p>
+  </div>
+</div>
+
+<h3>What an agent built with it</h3>
+<p>
+  In November 2026 a coding agent (Claude Code, <code>claude-opus-5-5</code>) built <a href="https://github.com/realworld-apps/realworld">RealWorld</a>, a blogging site with a backend and a frontend, on Eolent on .NET, from an empty folder and a written brief. In three runs it took 57 to 66 minutes and about 26 to 27 USD each. All three passed the specification's tests; two of the three passed our independent verification.
+</p>
+<p>
+  What this does not show: it is one application and one model, the Eolent packages were built from source, and the cost is the model's use only, not people's time. <a href="https://github.com/eolent/eolent-realworld">The brief, transcripts and results</a> and <a href="https://github.com/eolent/eolent-realworld-example-app">the application</a> are public.
+</p>
+<p>
+  With Claude Code, start with the <a href="https://github.com/eolent/eolent-claude-plugin">Eolent plugin</a>. For other agents, see <a href="https://github.com/eolent/eolent/blob/main/docs/using-with-coding-agents.md">using Eolent with coding agents</a>.
+</p>
