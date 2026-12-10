@@ -11,6 +11,8 @@ const records = [
   { what: "Eolent itself: one engineer, 648 pull requests in 22 days", href: "/eolent/how-it-was-built/", label: "How" },
 ];
 const line = "flex justify-between gap-4";
+const f = (name) => `${run}/${name}`;
+const link = "underline underline-offset-2 hover:text-zinc-600";
 ---
 <section id="receipts" class="py-12" aria-labelledby="receipts-h">
   <div class="flex flex-col lg:flex-row gap-12 lg:items-start">
@@ -22,25 +24,25 @@ const line = "flex justify-between gap-4";
         <div class={line}><dt>Start</dt><dd>empty folder</dd></div>
         <div class={line}><dt>Agent</dt><dd>Claude Code</dd></div>
         <div class={line}><dt>Backend</dt><dd>.NET + React</dd></div>
-        <div class={line}><dt>Time</dt><dd>66 min</dd></div>
-        <div class={line}><dt>Turns</dt><dd>235</dd></div>
+        <div class={line}><dt>Time</dt><dd><a class={link} href={f("metrics.json")}>66 min</a></dd></div>
+        <div class={line}><dt>Turns</dt><dd><a class={link} href={f("metrics.json")}>235</a></dd></div>
       </dl>
       <hr class="my-3 border-dashed border-zinc-400" />
       <dl class="space-y-1">
-        <div class={line}><dt>Oracle</dt><dd>PASS</dd></div>
-        <div class={line}><dt>Conformance</dt><dd>PASS</dd></div>
-        <div class={line}><dt>Playwright</dt><dd>PASS</dd></div>
-        <div class={line}><dt>Independent verify</dt><dd>PASS</dd></div>
+        <div class={line}><dt>Oracle</dt><dd><a class={link} href={f("verify-oracle.log")}>PASS</a></dd></div>
+        <div class={line}><dt>Conformance</dt><dd><a class={link} href={f("verify-conformance.log")}>PASS</a></dd></div>
+        <div class={line}><dt>Playwright</dt><dd><a class={link} href={f("verify-e2e.log")}>PASS</a></dd></div>
+        <div class={line}><dt>Independent verify</dt><dd><a class={link} href={f("verify.json")}>PASS</a></dd></div>
       </dl>
       <hr class="my-3 border-dashed border-zinc-400" />
-      <div class={`${line} text-base font-semibold`}><span>MODEL USE</span><span>27.17 USD</span></div>
+      <div class={`${line} text-base font-semibold`}><span>MODEL USE</span><a class={link} href={f("metrics.json")}>27.17 USD</a></div>
       <p class="mt-2 text-center text-xs text-zinc-600">people's time not included · <a class="underline underline-offset-2" href={run}>transcript public</a></p>
     </figure>
 
     <div class="flex-1">
       <h2 id="receipts-h" class="text-3xl sm:text-4xl font-semibold tracking-tight">Not a promise. A receipt.</h2>
       <p class="mt-4 text-lg text-zinc-300 leading-relaxed">
-        "An agent can build it" is easy to say. Each claim here links to its record: the brief the agent got, every turn it took, the tests it had to pass, what it cost, and what it got wrong.
+        "An agent can build it" is easy to say. Every line of the receipt and every record below links to its source: the brief the agent got, every turn it took, the tests it had to pass, what it cost, and what it got wrong.
       </p>
       <ul class="mt-6 border-t border-white/10">
         {records.map((r) => (
