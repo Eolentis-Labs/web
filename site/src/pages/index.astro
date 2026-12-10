@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import { company } from "../data/company";
 import { reviewBotMove } from "../data/review-bot";
 import Agents from "../components/Agents.astro";
+import Databases from "../components/Databases.astro";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -51,6 +52,8 @@ const secondary = `${button} bg-zinc-900 ring-1 ring-white/10 hover:bg-zinc-800 
 
   <div class="prose-eolent">
     <Agents />
+
+    <Databases />
 
     <h2>The short path on .NET</h2>
     <pre><code>dotnet new install Eolent.Templates
