@@ -1,0 +1,30 @@
+---
+import Base from "../../../layouts/Base.astro";
+---
+<Base
+  title="Watch Eolent on Kotlin: a new application"
+  description="A recording of a new Eolent application on Kotlin and Spring Boot, made from an empty folder with the command line, command by command."
+>
+  <link rel="stylesheet" href="/vendor/asciinema-player/asciinema-player.css" />
+  <div class="prose-eolent max-w-4xl pt-10">
+    <h1 class="text-4xl font-semibold tracking-tight text-zinc-100">Watch Eolent on Kotlin</h1>
+    <p>A terminal recording of section 2 of the Kotlin <a href="https://github.com/eolent/eolent-kotlin/blob/main/docs/getting-started.md">getting started</a> page: a new multi-tenant application from an empty folder, a module with a <code>Ticket</code> entity, the development database, the host, a ticket created through its API, and the generated test on a real PostgreSQL database. Eolent is in <a href="/eolent/alpha/">alpha</a>. The same on .NET: <a href="/eolent/tutorial/">watch the .NET tutorial run</a>.</p>
+    <div id="player" class="my-8"></div>
+    <noscript><p>The player needs JavaScript. The recording is a plain text file: <a href="/recordings/eolent-kotlin.cast">eolent-kotlin.cast</a>.</p></noscript>
+
+    <h2>What the recording is, and is not</h2>
+    <ul>
+      <li>It is a real run of version <code>0.2.0-alpha.7</code> with JDK 25 on one Mac, recorded on 11 December 2026. Waits for downloads and builds are cut to two seconds each, so it does not show how long a run takes.</li>
+      <li>It starts the command line through its launcher, which pins the version and checks the SHA-256 of the jar it downloads. It shows the end of the launcher's output, not every file it writes.</li>
+      <li>It does not show the web project, an identity provider or a deployment. The getting-started page covers them.</li>
+      <li>The text is selectable and the file is open: <a href="/recordings/eolent-kotlin.cast">download the recording</a> and play it with <code>asciinema play</code>.</li>
+    </ul>
+    <p>The player is <a href="https://github.com/asciinema/asciinema-player">asciinema-player</a> (Apache-2.0), served from this site: nothing is loaded from another host.</p>
+  </div>
+  <script is:inline src="/vendor/asciinema-player/asciinema-player.min.js"></script>
+  <script is:inline>
+    AsciinemaPlayer.create("/recordings/eolent-kotlin.cast", document.getElementById("player"), {
+      idleTimeLimit: 2, fit: "width", theme: "asciinema", poster: "npt:0:03", preload: true
+    });
+  </script>
+</Base>
