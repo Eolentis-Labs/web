@@ -15,8 +15,12 @@ const jsonLd = {
   email: company.email,
   sameAs: ["https://github.com/eolent", "https://github.com/Eolentis-Labs"],
 };
-// The current Kotlin release (com.eolentislabs.eolent on Maven Central) and the SHA-256 of its eolent-cli jar, for the short path.
+// The short path on Java: the current Kotlin release (com.eolentislabs.eolent on Maven Central), the commit its tag points at (the
+// launcher is fetched from that commit, not from the tag, which could be moved: `gh api repos/eolent/eolent-kotlin/git/ref/tags/v<version>`,
+// then the tag object's commit) and the SHA-256 of its eolent-cli jar (in the summary of the release run). Change all three on a release.
+// The tutorial and alpha pages name 0.2.0-alpha.7 too, but as the version they were recorded or dated with: they do not follow this.
 const kotlinVersion = "0.2.0-alpha.7";
+const kotlinCommit = "ad5be3e675a45d83adb5b1561add6eedf7366cf2";
 const kotlinCliSha256 = "2b10bdceb8605fa9c58b2c049d7554c109728fff410a060036d89bbdf26a855d";
 const card = "rounded-2xl bg-zinc-900 ring-1 ring-white/10 p-5";
 const button = "inline-flex justify-center px-5 py-3 rounded-xl";
@@ -72,15 +76,14 @@ cd Tickets</code></pre>
     </p>
 
     <h2>The short path on Java (Kotlin)</h2>
-    <!-- From eolent-kotlin docs/getting-started.md, section 2. The version and the jar's SHA-256 are those of the current release on
-         Maven Central: change both with each release (the hash is in the summary of the release run). -->
+    <!-- From eolent-kotlin docs/getting-started.md, section 2, with the launcher pinned to a commit; the values are at the top of this page. -->
     <pre><code>{`mkdir tickets && cd tickets
-curl -fsSL https://raw.githubusercontent.com/eolent/eolent-kotlin/v${kotlinVersion}/cli/launcher/Eolent.java \\
+curl -fsSL https://raw.githubusercontent.com/eolent/eolent-kotlin/${kotlinCommit}/cli/launcher/Eolent.java \\
   | sed -e 's/{{Version}}/${kotlinVersion}/' -e 's/{{Sha256}}/${kotlinCliSha256}/' > /tmp/Eolent.java
 java /tmp/Eolent.java new Tickets --here
 java eolent/Eolent.java web add --auth own`}</code></pre>
     <p>
-      The launcher downloads the command line from Maven Central once and checks it against the pinned SHA-256 before it runs it. Then follow <a href="https://github.com/eolent/eolent-kotlin/blob/main/docs/getting-started.md">getting started on Kotlin and Spring Boot</a>. You need JDK 25, Docker and Node.js 22.18 or newer. With Claude Code, the <a href="https://github.com/eolent/eolent-claude-plugin">Eolent plugin</a> runs these steps for you.
+      The launcher is fetched from the commit of release <code>{kotlinVersion}</code>; it downloads the command line from Maven Central once and checks it against the pinned SHA-256 before it runs it. Then follow <a href="https://github.com/eolent/eolent-kotlin/blob/main/docs/getting-started.md">getting started on Kotlin and Spring Boot</a>. You need JDK 25, Docker and Node.js 22.18 or newer. With Claude Code, the <a href="https://github.com/eolent/eolent-claude-plugin">Eolent plugin</a> runs these steps for you.
     </p>
 
     <h2>What you get</h2>
