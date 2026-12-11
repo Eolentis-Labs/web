@@ -2,17 +2,17 @@
 import Base from "../../layouts/Base.astro";
 import { company } from "../../data/company";
 ---
-<Base title="Privacy: eolentislabs.com" description="What eolentislabs.com collects (nothing of its own), who hosts it, and how to reach us about your data.">
+<Base title="Privacy: eolentislabs.com" description="What eolentislabs.com collects (cookie-free visit counts, no personal data), who hosts it, and how to reach us about your data.">
   <div class="prose-eolent max-w-3xl pt-10">
     <h1 class="text-4xl font-semibold tracking-tight text-zinc-100">Privacy</h1>
     <p class="text-zinc-400">This page describes eolentislabs.com. It does not cover GitHub, nuget.org or npm, which have their own policies.</p>
 
     <h2>What this site collects</h2>
     <p>
-      The pages of this site set no cookies and run no analytics, and there is no form: nothing you type here is sent to us. The pages under <code>/eolent/</code>, <code>/about/</code>, <code>/contact/</code>, <code>/privacy/</code> and <code>/imprint/</code> load no third-party scripts, fonts or trackers.
+      The pages of this site set no cookies and have no form: nothing you type here is sent to us.
     </p>
     <p>
-      One exception for now: the front page (<code>/</code>) loads its styling from the Tailwind CSS content delivery network (<code>cdn.tailwindcss.com</code>), so that provider receives the usual technical data of your request, such as your IP address. This is planned to change.
+      We count visits with <a href="https://plausible.io/data-policy">Plausible Analytics</a>, a privacy-friendly service run by Plausible Insights OÜ (Estonia) that stores its data in the EU. It sets no cookies and stores no personal data: your IP address and your browser's full identification string are used only to tell visits apart for one day and are not kept. From them Plausible keeps only general categories (country, browser name, operating system, device type), counted as totals. What we see is in aggregate only: which pages are read, which site sent the visitor, those categories, and clicks on outgoing links and downloads. We use it to learn which pages and articles are useful. It is the only script on this site that comes from another host.
     </p>
 
     <h2>Hosting</h2>
@@ -29,6 +29,6 @@ import { company } from "../../data/company";
     <p>{company.legalName}. Company details are on the <a href="/imprint/">imprint</a>. You can ask us what we hold about you, ask for it to be corrected or deleted, or object to its use, by e-mail.</p>
 
     <h2>If this changes</h2>
-    <p>If the site ever adds analytics or a form, this page changes first and says what is collected, why and for how long.</p>
+    <p>If the site adds anything else that collects data, or a form, this page changes first and says what is collected, why and for how long.</p>
   </div>
 </Base>

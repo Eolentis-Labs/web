@@ -40,7 +40,9 @@ for (const f of pages) {
   if (!/<link rel="canonical" href="https:\/\/eolentislabs\.com\//.test(html)) fail(page, "no canonical URL on https://eolentislabs.com");
   if (!/property="og:image"/.test(html)) fail(page, "no Open Graph image");
   if (!/<html lang="/.test(html)) fail(page, "no lang attribute");
-  if (/<script[^>]+src="(https?:)?\/\//.test(html)) fail(page, "loads a script from another host");
+  // The one allowed outside script: the cookie-free Plausible counter (LEARNING-AND-METRICS-PLAN.md, LMQ8; disclosed on /privacy/).
+  for (const m of html.matchAll(/<script[^>]+src="((?:https?:)?\/\/[^"]*)"/g))
+    if (!m[1].startsWith("https://plausible.io/js/")) fail(page, `loads a script from another host: ${m[1]}`);
   if (/<link[^>]+rel="stylesheet"[^>]+href="https?:/.test(html)) fail(page, "loads an external stylesheet");
   for (const [re, why] of forbidden) if (re.test(text)) fail(page, why);
   if (!/<h1[ >]/.test(html)) fail(page, "no <h1>");
