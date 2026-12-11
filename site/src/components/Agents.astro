@@ -15,7 +15,7 @@ const card = "rounded-2xl bg-zinc-900 ring-1 ring-white/10 p-5";
   <div class={card}>
     <h3 class="!mt-0">The agent can read the rules</h3>
     <p><code>AGENTS.md</code> in every application and module, <code>llms.txt</code> indexes, module manifests and a language-neutral specification.</p>
-    <p>The guides are kept short enough for agents with a size limit. On 11 December 2026 we ran OpenAI Codex, which reads at most 32 KiB of them, in a module folder of a generated .NET application: its session log shows both the application's and the module's guide read whole, 30 KB in all. That was one check, on the largest variant, before the release that carries it (0.2.0-alpha.8); the <a href="https://github.com/eolent/eolent-dotnet/pull/280">size budget</a> is checked in CI on both stacks.</p>
+    <p>The guides are kept short enough for agents with a size limit. On 11 December 2026 we ran OpenAI Codex (CLI 0.177.1), which reads at most 32 KiB of them, in a module folder of a generated .NET application: its session log shows both the application's and the module's guide read whole, 30 KB in all. That was one check, on the largest variant, before the release that carries it (0.2.0-alpha.8); the size budget is checked in CI on both stacks (<a href="https://github.com/eolent/eolent-dotnet/pull/280">.NET</a>, <a href="https://github.com/eolent/eolent-kotlin/pull/117">Kotlin</a>).</p>
   </div>
   <div class={card}>
     <h3 class="!mt-0">Mistakes fail fast</h3>
