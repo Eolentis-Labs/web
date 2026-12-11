@@ -15,6 +15,9 @@ const jsonLd = {
   email: company.email,
   sameAs: ["https://github.com/eolent", "https://github.com/Eolentis-Labs"],
 };
+// The current Kotlin release (com.eolentislabs.eolent on Maven Central) and the SHA-256 of its eolent-cli jar, for the short path.
+const kotlinVersion = "0.2.0-alpha.7";
+const kotlinCliSha256 = "2b10bdceb8605fa9c58b2c049d7554c109728fff410a060036d89bbdf26a855d";
 const card = "rounded-2xl bg-zinc-900 ring-1 ring-white/10 p-5";
 const button = "inline-flex justify-center px-5 py-3 rounded-xl";
 const primary = `${button} bg-white text-zinc-900 hover:bg-zinc-200 font-medium`;
@@ -65,7 +68,19 @@ dotnet tool install --global Eolent.Cli --prerelease
 eolent new Tickets --web
 cd Tickets</code></pre>
     <p>
-      Then follow <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/getting-started.md">getting started</a> or the <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/tutorial-ticket-tracker.md">ticket-tracker tutorial</a>. On Java, start with <a href="https://github.com/eolent/eolent-kotlin/blob/main/docs/getting-started.md">getting started on Kotlin and Spring Boot</a>.
+      Then follow <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/getting-started.md">getting started</a> or the <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/tutorial-ticket-tracker.md">ticket-tracker tutorial</a>. You need the .NET SDK 10 and Docker.
+    </p>
+
+    <h2>The short path on Java (Kotlin)</h2>
+    <!-- From eolent-kotlin docs/getting-started.md, section 2. The version and the jar's SHA-256 are those of the current release on
+         Maven Central: change both with each release (the hash is in the summary of the release run). -->
+    <pre><code>{`mkdir tickets && cd tickets
+curl -fsSL https://raw.githubusercontent.com/eolent/eolent-kotlin/v${kotlinVersion}/cli/launcher/Eolent.java \\
+  | sed -e 's/{{Version}}/${kotlinVersion}/' -e 's/{{Sha256}}/${kotlinCliSha256}/' > /tmp/Eolent.java
+java /tmp/Eolent.java new Tickets --here
+java eolent/Eolent.java web add --auth own`}</code></pre>
+    <p>
+      The launcher downloads the command line from Maven Central once and checks it against the pinned SHA-256 before it runs it. Then follow <a href="https://github.com/eolent/eolent-kotlin/blob/main/docs/getting-started.md">getting started on Kotlin and Spring Boot</a>. You need JDK 25, Docker and Node.js 22.18 or newer. With Claude Code, the <a href="https://github.com/eolent/eolent-claude-plugin">Eolent plugin</a> runs these steps for you.
     </p>
 
     <h2>What you get</h2>
