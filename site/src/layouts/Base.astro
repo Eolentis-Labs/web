@@ -36,6 +36,12 @@ const image = new URL("/og-eolent.png", Astro.site).toString();
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <!-- Privacy-friendly analytics by Plausible: no cookies, no personal data (see /privacy/) -->
+    <script is:inline async src="https://plausible.io/js/pa-aqih6PrgQqMwKQZ5WsR6q.js"></script>
+    <script is:inline>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
   </head>
   <body class="bg-zinc-950 text-zinc-100 antialiased font-sans">
     <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
