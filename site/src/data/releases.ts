@@ -5,7 +5,7 @@
 export type Release = { version: string; date: string; summary: string };
 
 export const releases: Release[] = [
-  { version: "0.2.0-alpha.9", date: "2026-12-13", summary: "A mail module for outgoing e-mail, a people directory for modules that route work to users, and eolent new --here in an existing repository. The generated AGENTS.md is smaller, which leaves room for your own rules. The Java backend (Kotlin and Spring Boot) is released at this version too, on 2026-12-14." },
+  { version: "0.2.0-alpha.9", date: "2026-12-13", summary: "A mail module for outgoing e-mail, a people directory for modules that route work to users, and eolent new --here in an existing repository. The generated AGENTS.md is smaller, which leaves room for your own rules. The Java backend (Kotlin and Spring Boot) follows at this version a day later, on 2026-12-14, after the .NET release." },
   { version: "0.2.0-alpha.8", date: "2026-12-11", summary: "A security fix for the Microsoft.Bcl.Cryptography dependency (upgrade from alpha.7 for this reason alone), secrets of records and a secret field type in the generators, allowed private networks for outgoing calls, and a report of tenants without an administrator." },
   { version: "0.2.0-alpha.7", date: "2026-12-09", summary: "Background jobs, settings with secrets, outgoing calls and webhooks, and a single-tenant template." },
   { version: "0.2.0-alpha.6", date: "2026-12-08", summary: "A single-tenant kernel, external groups and grants, and web commands that run @eolent/web." },
