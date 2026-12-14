@@ -14,6 +14,6 @@ export const releases: Release[] = [
   { version: "0.2.0-alpha.3", date: "2026-12-02", summary: "The command line for agents, and an architecture checker without NetArchTest.Rules and Mono.Cecil." },
   { version: "0.2.0-alpha.2", date: "2026-12-02", summary: "The MCP server with NuGet's signature check, and supported transitive packages." },
   { version: "0.2.0-alpha.1", date: "2026-12-02", summary: "The kernel without the sales modules; the sales modules (Parties and Invoicing) leave the kernel." },
-  { version: "0.1.0-alpha.2", date: "2026-12-02", summary: "A second alpha." },
+  { version: "0.1.0-alpha.2", date: "2026-12-02", summary: "Fixes the template package of alpha.1, which wrote folders named Dockerfile and Caddyfile instead of files. The sales modules (Parties and Invoicing) are no longer packed from the main repository." },
   { version: "0.1.0-alpha.1", date: "2026-12-01", summary: "The first public alpha, published on nuget.org and npm." },
 ];
