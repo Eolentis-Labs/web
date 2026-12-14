@@ -1,0 +1,37 @@
+---
+import Base from "../../../layouts/Base.astro";
+const qa: { q: string; a: string }[] = [
+  { q: "Why is it an alpha?", a: `Because it is. The packages are <code>0.x.y-alpha.N</code>; anything may change in any release, and every breaking change is recorded in the changelog. The project's own CI builds and tests generated applications, and there is no independent test by someone outside the project yet. <a href="/eolent/alpha/">Alpha status</a> lists what is known not to work or not to be settled.` },
+  { q: "Could the name change?", a: `It could. The name is plain text everywhere, the package ids follow it, and a rename would be a breaking change recorded in the changelog.` },
+  { q: "Why Apache-2.0?", a: `Because everything needed to build, run and secure an application should stay free, including in commercial products, and Apache-2.0 says so with an explicit patent grant. <a href="https://github.com/eolent/eolent/blob/main/docs/adr/0003-free-and-commercial-boundary.md">ADR 0003</a> fixes the boundary: nothing released as open source moves to a commercial offering later.` },
+  { q: "What is free, and what is commercial?", a: `The specification, the conformance suite, the kernel, all platform modules, the React kit, the command line, the templates and the MCP server are free under Apache-2.0. Eolent itself has no commercial offering yet. <a href="https://github.com/eolent/eolent/blob/main/docs/free-and-commercial.md">This page</a> states the line. Review Bot, a different product of the company, is commercial.` },
+  { q: "The reference setup uses ZITADEL, which is AGPL. Does that affect my application?", a: `The reference setup runs ZITADEL as a separate service that your host talks to over OpenID Connect. It is not a dependency of any Eolent package, and any OpenID Connect provider can replace it.` },
+  { q: "Why a specification, and not only a library?", a: `The contract (module manifest, API conventions, tenancy, permissions, audit, events, localization) is the product; an implementation is replaceable. A conformance suite checks any backend against it, so the .NET backend is the reference implementation and not the only one: there is a Java backend (Kotlin on Spring Boot) too.` },
+  { q: "Why .NET, Java and React?", a: `.NET and the JVM are where many business applications are built. Both backends follow the same specification, and one React kit works with either.` },
+  { q: "Is it secure?", a: `We make no security guarantee. Tenancy, permissions and audit are covered by a conformance suite, and CI runs a set of security probes. A first-pass security review by an agent found no high-severity finding; there has been no outside review. <a href="/eolent/alpha/">Alpha status</a> lists the known limitations.` },
+  { q: "Can I use it with Claude Code or another coding agent?", a: `Yes. The project ships <code>AGENTS.md</code> and <code>llms.txt</code>, a command line with <code>--json</code> and <code>--dry-run</code>, and an MCP server. <a href="/eolent/claude/">Using Eolent with Claude Code and other agents</a> explains the setup and its limits.` },
+  { q: "When should I not use it?", a: `<a href="/eolent/when-to-use/">When to use Eolent, and when not</a> lists the cases, with comparisons to other projects.` },
+  { q: "How do I report a bug or a security problem?", a: `A bug: an issue in the repository concerned. A security problem: the process in <code>SECURITY.md</code> of that repository, not a public issue.` },
+];
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: qa.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a.replace(/<[^>]+>/g, "") } })),
+};
+---
+<Base
+  title="Eolent frequently asked questions"
+  description="Short answers about the Eolent alpha: status, name, licence, what is free, identity provider, security, and coding agents."
+  jsonLd={jsonLd}
+>
+  <div class="prose-eolent max-w-3xl pt-10">
+    <h1 class="text-4xl font-semibold tracking-tight text-zinc-100">Eolent: frequently asked questions</h1>
+    <p>Short answers about the <a href="/eolent/">Eolent</a> alpha.</p>
+    {qa.map((x) => (
+      <>
+        <h2>{x.q}</h2>
+        <p set:html={x.a} />
+      </>
+    ))}
+  </div>
+</Base>
