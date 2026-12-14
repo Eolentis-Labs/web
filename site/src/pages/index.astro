@@ -5,6 +5,7 @@ import { reviewBotMove } from "../data/review-bot";
 import Agents from "../components/Agents.astro";
 import Databases from "../components/Databases.astro";
 import Receipts from "../components/Receipts.astro";
+import { releases } from "../data/releases";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -111,6 +112,14 @@ java eolent/Eolent.java web add --auth own`}</code></pre>
       <h3 class="!mt-0"><a href="https://github.com/eolent/eolent-branchyard">Branchyard</a></h3>
       <p>On-demand environments to test open pull requests of several projects together. Open source, built on Eolent. In development.</p>
     </div>
+
+    <h2>Latest releases</h2>
+    <ul>
+      {releases.slice(0, 3).map((r) => (
+        <li><strong>{r.version}</strong> ({r.date}): {r.summary}</li>
+      ))}
+    </ul>
+    <p><a href="/news/">All releases</a></p>
 
     <h2>Review Bot</h2>
     <p>AI code review for the codebases you already have.</p>

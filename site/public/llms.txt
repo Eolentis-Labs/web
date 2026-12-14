@@ -10,6 +10,9 @@
 - [Watch Eolent on Kotlin](https://eolentislabs.com/eolent/tutorial-kotlin/): a terminal recording of a new application on Kotlin and Spring Boot
 - [How Eolent was built](https://eolentislabs.com/eolent/how-it-was-built/): one engineer with coding agents in 22 days, why that is not a single point of failure, and a newcomer's first hour
 - [When to use Eolent](https://eolentislabs.com/eolent/when-to-use/): when it fits, when not, and comparisons
+- [FAQ](https://eolentislabs.com/eolent/faq/): short answers about the alpha, the licence, what is free and security
+- [Using Eolent with Claude Code and other agents](https://eolentislabs.com/eolent/claude/): AGENTS.md, the command line, the MCP server, the Claude Code plugin
+- [Release news](https://eolentislabs.com/news/): every alpha release in short
 - [Alpha status](https://eolentislabs.com/eolent/alpha/): what may break and the known limitations
 - [Hub repository](https://github.com/eolent/eolent): specification, conformance suite, architecture decisions, documentation; its llms.txt indexes the documents
 - [eolent-dotnet](https://github.com/eolent/eolent-dotnet): the .NET backend, the C# reference implementation

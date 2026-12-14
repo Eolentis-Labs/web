@@ -1,0 +1,54 @@
+---
+import Base from "../../../layouts/Base.astro";
+---
+<Base
+  title="Using Eolent with Claude Code and other coding agents"
+  description="What Eolent ships for coding agents, how to start with Claude Code, and what to check yourself. Tool-neutral: AGENTS.md, a command line, an MCP server."
+>
+  <div class="prose-eolent max-w-3xl pt-10">
+    <h1 class="text-4xl font-semibold tracking-tight text-zinc-100">Using Eolent with Claude Code and other coding agents</h1>
+    <p>Eolent is an <a href="/eolent/alpha/">alpha</a>. It is tool-neutral: everything below works through files and commands that any agent can read or run. Only the plugin section below is specific to Claude Code; the rest applies to any agent.</p>
+
+    <h2>What an Eolent application gives an agent</h2>
+    <ul>
+      <li><strong><code>AGENTS.md</code></strong>: the conventions of the application (layout, how to add a module, an entity, a permission or an endpoint, and the rules that are easy to break). It sits in the root of every generated application, and one per module.</li>
+      <li><strong><code>llms.txt</code></strong>: an index of the documents an agent should read.</li>
+      <li><strong>The <code>eolent</code> command line</strong>: <code>new</code>, <code>module add</code>, <code>entity add</code>, <code>migrations add</code>, <code>web add</code>, <code>web sync</code>. Non-interactive; <code>--dry-run</code> shows what would be written and <code>--json</code> gives the result in a form a program can read.</li>
+      <li><strong>An MCP server</strong> (<code>eolent mcp</code>): tools to list modules, search and read the documents, and run the commands above. The application's <code>.mcp.json</code> registers it.</li>
+      <li><strong>Checks that fail fast</strong>: architecture tests and analyzers break the build when a layer or module boundary is crossed, and a manifest check compares the manifests with the endpoints.</li>
+      <li><strong>The specification and the conformance suite</strong>: the contract an implementation must meet, with a black-box test suite.</li>
+    </ul>
+
+    <h2>Start with Claude Code</h2>
+    <p>The project has a Claude Code plugin with skills for creating and extending an Eolent application on .NET or on Kotlin and Spring Boot. In a terminal, in an empty folder, start <code>claude</code> and type:</p>
+    <pre><code>/plugin marketplace add eolent/eolent-claude-plugin
+/plugin install eolent@eolent</code></pre>
+    <p>Then ask, for example: "Create an Eolent application called Tickets on Kotlin with the web project, and get it running." You need Docker with Compose v2 and the tools of the backend you choose; the first skill checks them before it creates anything. The <a href="https://github.com/eolent/eolent-claude-plugin">plugin's page</a> lists what it runs and downloads. These are commands for Claude Code in a terminal; the Claude desktop app opens its own plugin screen instead.</p>
+    <p>Without the plugin, the same path works from the <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/getting-started.md">getting-started page</a>: create the application, open the folder in your agent, and give it a task in terms of the application. The templates ship a <code>CLAUDE.md</code> that imports <code>AGENTS.md</code>, so the rules stay in one file; <a href="https://github.com/eolent/eolent/blob/main/docs/using-with-coding-agents.md#claude-code">the full page</a> says how Claude Code reads the two.</p>
+
+    <h2>Habits that help</h2>
+    <ul>
+      <li><strong>Let the checks speak.</strong> The architecture tests and the manifest check fail within seconds and say which rule was broken. Ask the agent to run them after every change and to fix the cause, not the test.</li>
+      <li><strong>Dry run first.</strong> For a change that touches several modules, ask for <code>--dry-run</code> and read it before the real run.</li>
+      <li><strong>One module at a time.</strong> A task that stays inside one module is easier to review.</li>
+      <li><strong>Search the documentation instead of guessing.</strong> The MCP tools <code>search_docs</code> and <code>read_doc</code> return the sections of the API reference that match a type name.</li>
+      <li><strong>Commit often, on a branch.</strong> Generated code is readable, so review it like a colleague's.</li>
+    </ul>
+
+    <h2>An application an agent built</h2>
+    <p>A coding agent built a complete application on Eolent from an empty folder. The <a href="https://github.com/eolent/eolent-realworld">brief, transcripts, costs and verification</a> are public. It is one case, on a specified task, not a promise about speed or cost on yours.</p>
+
+    <h2>Other agents</h2>
+    <p>Any agent that reads <code>AGENTS.md</code>, runs shell commands or speaks MCP can use the same surfaces. For an agent that reads neither <code>AGENTS.md</code> nor <code>CLAUDE.md</code>, put "read <code>AGENTS.md</code> first" in its own instruction file. For another MCP client, add the server from the application's <code>.mcp.json</code> in that client's configuration.</p>
+
+    <h2>What this does not do</h2>
+    <ul>
+      <li>It does not replace review. Agent-written code needs a human reading it, and the project's tests check behaviour that the project has specified, not your requirements.</li>
+      <li>It is not a security audit. No outside review has been made.</li>
+      <li>It does not publish or deploy. Agents scaffold and change code on your machine; deployment, secrets and database changes stay with you.</li>
+      <li>It makes no promise about speed or cost.</li>
+    </ul>
+
+    <p>The full page, with the details of the MCP server and its checks, is <a href="https://github.com/eolent/eolent/blob/main/docs/using-with-coding-agents.md">in the repository</a>. Questions: <a href="/eolent/faq/">FAQ</a>.</p>
+  </div>
+</Base>

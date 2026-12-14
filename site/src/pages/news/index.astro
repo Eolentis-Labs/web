@@ -1,0 +1,20 @@
+---
+import Base from "../../layouts/Base.astro";
+import { releases } from "../../data/releases";
+---
+<Base
+  title="Eolent release news"
+  description="Every Eolent alpha release in short, newest first, with links to the full changelogs."
+>
+  <div class="prose-eolent max-w-3xl pt-10">
+    <h1 class="text-4xl font-semibold tracking-tight text-zinc-100">Eolent releases</h1>
+    <p>Every release of the <a href="/eolent/">Eolent</a> alpha in short, newest first. The changelogs are the source of truth: <a href="https://github.com/eolent/eolent-dotnet/blob/main/CHANGELOG.md">.NET backend</a>, <a href="https://github.com/eolent/eolent-kotlin/blob/main/CHANGELOG.md">Java backend</a>. Every version is an <a href="/eolent/alpha/">alpha</a>: anything may change in any release.</p>
+    {releases.map((r) => (
+      <div class="mt-8">
+        <h2 class="!mt-0"><a href={`https://github.com/eolent/eolent-dotnet/tree/v${r.version}`}>{r.version}</a></h2>
+        <p class="text-zinc-400 !mt-1">{r.date}</p>
+        <p>{r.summary}</p>
+      </div>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,19 @@
+// One entry per Eolent release, newest first. The text follows the changelog
+// of the .NET backend (https://github.com/eolent/eolent-dotnet/blob/main/CHANGELOG.md);
+// the changelog is the source of truth. The npm packages and the Java backend
+// carry the same version when they have it.
+export type Release = { version: string; date: string; summary: string };
+
+export const releases: Release[] = [
+  { version: "0.2.0-alpha.9", date: "2026-12-13", summary: "A mail module for outgoing e-mail, a people directory for modules that route work to users, and eolent new --here in an existing repository. The generated AGENTS.md is smaller, which leaves room for your own rules." },
+  { version: "0.2.0-alpha.8", date: "2026-12-11", summary: "A security fix for the Microsoft.Bcl.Cryptography dependency (upgrade from alpha.7 for this reason alone), secrets of records and a secret field type in the generators, allowed private networks for outgoing calls, and a report of tenants without an administrator." },
+  { version: "0.2.0-alpha.7", date: "2026-12-09", summary: "Background jobs, settings with secrets, outgoing calls and webhooks, and a single-tenant template." },
+  { version: "0.2.0-alpha.6", date: "2026-12-08", summary: "A single-tenant kernel, external groups and grants, and web commands that run @eolent/web." },
+  { version: "0.2.0-alpha.5", date: "2026-12-04", summary: "An eolent.json file and formatting rules for generated code. The Java backend (Kotlin and Spring Boot) is released at this version too." },
+  { version: "0.2.0-alpha.4", date: "2026-12-03", summary: "A reference identity provider per clone of an application." },
+  { version: "0.2.0-alpha.3", date: "2026-12-02", summary: "The command line for agents, and an architecture checker without NetArchTest.Rules and Mono.Cecil." },
+  { version: "0.2.0-alpha.2", date: "2026-12-02", summary: "The MCP server with NuGet's signature check, and supported transitive packages." },
+  { version: "0.2.0-alpha.1", date: "2026-12-02", summary: "The kernel without the sales modules; the sales modules (Parties and Invoicing) leave the kernel." },
+  { version: "0.1.0-alpha.2", date: "2026-12-02", summary: "Fixes the template package of alpha.1, which wrote folders named Dockerfile and Caddyfile instead of files. The sales modules (Parties and Invoicing) are no longer packed from the main repository." },
+  { version: "0.1.0-alpha.1", date: "2026-12-01", summary: "The first public alpha, published on nuget.org and npm." },
+];
