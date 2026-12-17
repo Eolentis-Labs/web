@@ -9,6 +9,7 @@
 - [Watch the tutorial run](https://eolentislabs.com/eolent/tutorial/): a terminal recording of the .NET tutorial
 - [Watch Eolent on Kotlin](https://eolentislabs.com/eolent/tutorial-kotlin/): a terminal recording of a new application on Kotlin and Spring Boot
 - [How Eolent was built](https://eolentislabs.com/eolent/how-it-was-built/): one engineer with coding agents in 22 days, why that is not a single point of failure, and a newcomer's first hour
+- [Files on a record, added by an agent](https://eolentislabs.com/eolent/files-proof/): a proof run: Claude Code adds file attachments to a running contract register, a PDF is attached and opened in the browser, a restore brings it back, and what the run does not show
 - [When to use Eolent](https://eolentislabs.com/eolent/when-to-use/): when it fits, when not, and comparisons
 - [FAQ](https://eolentislabs.com/eolent/faq/): short answers about the alpha, the licence, what is free and security
 - [Using Eolent with Claude Code and other agents](https://eolentislabs.com/eolent/claude/): AGENTS.md, the command line, the MCP server, the Claude Code plugin
