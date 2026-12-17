@@ -2,9 +2,9 @@
 import Base from "../../../layouts/Base.astro";
 // The run of 17 December 2026: Eolent 0.2.0-alpha.12 on .NET, Claude Code with the plugin branch that adds the skill `add-attachments`. Invented names only.
 const shots = [
-  ["/proof-files/lena-attaches.png", "Lena opens the contract and chooses signed-contract.pdf; the page says it was added.", "Lena, who may change contracts, attaches the signed PDF."],
-  ["/proof-files/marek-opens.png", "Marek sees the Files list of the contract with no add or remove control.", "Marek, who may only read, sees the file and opens a byte-identical copy."],
-  ["/proof-files/pavel-refused.png", "Pavel's page says No access, and his menu has no Contracts.", "Pavel, who has no access to contracts, has no menu entry and gets “No access”."],
+  ["/proof-files/lena-attaches.png", [1280, 981], "Lena opens the contract and chooses signed-contract.pdf; the page says it was added.", "Lena, who may change contracts, attaches the signed PDF."],
+  ["/proof-files/marek-opens.png", [1280, 946], "Marek sees the Files list of the contract with no add or remove control.", "Marek, who may only read, sees the file and opens a byte-identical copy."],
+  ["/proof-files/pavel-refused.png", [1280, 900], "Pavel's page says No access, and his menu has no Contracts.", "Pavel, who has no access to contracts, has no menu entry and gets “No access”."],
 ];
 const checks = [
   ["Lena attaches the PDF", "201"],
@@ -39,9 +39,9 @@ const checks = [
 
     <h2 class="text-2xl font-semibold text-zinc-100">In the browser</h2>
     <p>The same, in Chrome driven by a script, each person signed in through the local identity provider.</p>
-    {shots.map(([src, alt, caption]) => (
+    {shots.map(([src, [width, height], alt, caption]) => (
       <figure class="my-6">
-        <img src={src} alt={alt} width="1280" height="900" loading="lazy" class="rounded-xl ring-1 ring-white/10 w-full h-auto" />
+        <img src={src} alt={alt} width={width} height={height} loading="lazy" class="rounded-xl ring-1 ring-white/10 w-full h-auto" />
         <figcaption class="mt-2 text-sm text-zinc-400">{caption}</figcaption>
       </figure>
     ))}
@@ -51,7 +51,7 @@ const checks = [
 
     <h2 class="text-2xl font-semibold text-zinc-100">What this does not show</h2>
     <ul>
-      <li><strong class="text-white">It was not hand-free.</strong> Two hand edits of generated code were needed: the generator mishandles a two-word module name (the fix by hand made <code>add_attachments</code> refuse until Claude undid it and did it again), and one regenerated screen lacked a line. Both are known defects.</li>
+      <li><strong class="text-white">It was not hand-free.</strong> Claude edited generated code by hand twice. First, it named the module with two words (<code>ContractRegister</code>), and the generated permission names did not match the module's manifest; it changed the permission names by hand. Later, <code>add_attachments</code> refused to run on the edited code until Claude undid that change, ran the tool and applied it again. Second, one regenerated screen lacked a line that defines <code>t</code>, and Claude added it. Both are known defects with fixes in review.</li>
       <li><strong class="text-white">One computer.</strong> “An empty machine” was empty volumes and an empty database on the same computer, not a second one.</li>
       <li><strong class="text-white">One backend.</strong> Not run: the Kotlin backend, and an S3-compatible bucket against a real service.</li>
       <li><strong class="text-white">A script, not a person,</strong> was at the browser, and chose the file through the page's file input.</li>
