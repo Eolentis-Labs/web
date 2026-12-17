@@ -23,7 +23,7 @@ const checks = [
     <p class="text-sm font-semibold uppercase tracking-wider text-indigo-300">A proof run, 17 December 2026</p>
     <h1 class="text-4xl font-semibold tracking-tight text-zinc-100">Files on a record, added by an agent</h1>
     <p>A contract register is already running. Someone asks Claude Code, in plain words, to keep each contract's signed PDF with it. This page is what happened, with what it does not show.</p>
-    <p>It was run on Eolent <code>0.2.0-alpha.12</code> on .NET, with Claude Code and the Eolent plugin branch that adds the <code>add-attachments</code> skill (not released yet). One script played the person: it gave each request, approved what Claude proposed (nothing that deletes data) and recorded everything. All names are invented: Lena (legal, may change contracts), Marek (sales, may only read) and Pavel (warehouse, no access to contracts).</p>
+    <p>It was run on Eolent <code>0.2.0-alpha.12</code> on .NET, with Claude Code and the Eolent plugin branch that adds the <code>add-attachments</code> skill, which was used from that branch before its release. One script played the person: it gave each request, approved what Claude proposed (nothing that deletes data) and recorded everything. All names are invented: Lena (legal, may change contracts), Marek (sales, may only read) and Pavel (warehouse, no access to contracts).</p>
 
     <h2 class="text-2xl font-semibold text-zinc-100">The request</h2>
     <blockquote><p>Each contract must keep its signed PDF with it. Whoever may change a contract may add and remove its files; whoever may read a contract may open them. Add that to the register.</p></blockquote>
@@ -47,7 +47,7 @@ const checks = [
     ))}
 
     <h2 class="text-2xl font-semibold text-zinc-100">Backup and restore</h2>
-    <p>The application's generated scripts took a backup of the database, the key ring and the PDF with its checksum, and the restore drill printed PASS: the migration, the rows of all 25 tables, the file and the key ring. The volumes were then deleted, and the restore script put the database, the keys and the PDF back. The PDF on the new volume has the same SHA-256 as before.</p>
+    <p>The application's generated scripts took a backup of the database, the key ring and the PDF with its checksum, and the restore drill printed PASS: the migration, the rows of all 25 tables, the file and the key ring. The volumes of that scratch copy were then deleted by hand (not by Claude's script, and not something it was approved to do), and the restore script put the database, the keys and the PDF back. The PDF on the new volume has the same SHA-256 as before.</p>
 
     <h2 class="text-2xl font-semibold text-zinc-100">What this does not show</h2>
     <ul>
