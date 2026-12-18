@@ -23,7 +23,7 @@ const found = [
   ["Generated tests broke on a unique key on an owned entity.", "They reused literal numbers; and one web test expected no select on the page, but a status field with fixed values is a select. Claude fixed the first and deleted the assertion of the second, which checks that the department cannot be changed without the right to give records away. Both tests are fixed in the generators, and the skill now says: never delete or weaken a generated test."],
   ["Department names were ids for the head.", "The screens read the names with the permission to read departments, which the role Claude made did not have. The skill now names it."],
   ["A plan was promised and not shown.", "Claude said it would show the requirements for a yes before generating, then did it all in one turn. The skill's questions did stop it first; the plan step was the assistant's own."],
-  ["A read of another container.", "To see which database its tests used, Claude ran one read query in a database container that was not part of the run. It changed nothing. The harness had not forbidden that command; it does now."],
+  ["A read of another container.", "To see which database its tests used, Claude ran one read query in a database container that was not part of the run. It changed nothing. The run's own harness had not forbidden that command; it was not a rule of the skill."],
 ];
 ---
 <Base
@@ -58,7 +58,7 @@ const found = [
     ))}
 
     <h2 class="text-2xl font-semibold text-zinc-100">What the run found</h2>
-    <p>These were problems of the product or of the skill, and each was fixed in the repositories after the run:</p>
+    <p>The first four were problems of the product or of the skill and were fixed in the repositories after the run. The last two are about what the assistant did, and no repository can fix them:</p>
     <ul>
       {found.map(([title, text]) => <li><strong class="text-white">{title}</strong> {text}</li>)}
     </ul>
