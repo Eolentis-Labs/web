@@ -7,13 +7,13 @@ import Base from "../../../layouts/Base.astro";
 >
   <div class="prose-eolent max-w-3xl pt-10">
     <h1 class="text-4xl font-semibold tracking-tight text-zinc-100">Eolent alpha: status and known limitations</h1>
-    <p class="text-zinc-400">As of 2026-12-17 (release <code>0.2.0-alpha.12</code>, the current release of every stack), following the stability page of the .NET backend. The Java backend (Kotlin and Spring Boot) is an alpha too, with its own <a href="https://github.com/eolent/eolent-kotlin/blob/main/docs/stability.md">stability page</a>. The repository documents are the source of truth; if this page and the <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/stability.md">.NET stability page</a> disagree, the stability page wins.</p>
+    <p class="text-zinc-400">As of 2026-12-19 (release <code>0.2.0-alpha.13</code>, the current release of every stack), following the stability page of the .NET backend. The Java backend (Kotlin and Spring Boot) is an alpha too, with its own <a href="https://github.com/eolent/eolent-kotlin/blob/main/docs/stability.md">stability page</a>. The repository documents are the source of truth; if this page and the <a href="https://github.com/eolent/eolent-dotnet/blob/main/docs/stability.md">.NET stability page</a> disagree, the stability page wins.</p>
 
     <h2>What alpha means</h2>
     <ul>
       <li>Versions are <code>0.x.y-alpha.N</code>. Anything may change in any release.</li>
       <li>Every breaking change is recorded in the changelog of each backend (<a href="https://github.com/eolent/eolent-dotnet/blob/main/CHANGELOG.md">.NET</a>, <a href="https://github.com/eolent/eolent-kotlin/blob/main/CHANGELOG.md">Java</a>), and a change that needs work from you has upgrade notes. There is no promise of advance notice while the version is alpha.</li>
-      <li>While there is no stable release, an alpha of the platform's <code>@eolent/*</code> packages is published under npm's <code>latest</code> tag, so a plain install gets the newest one. The add-on packages <code>@eolent/parties</code> and <code>@eolent/invoicing</code> are an exception (checked on 2026-12-18): their <code>latest</code> is still <code>0.1.0-alpha.1</code>, and the newer versions are under <code>next</code>.</li>
+      <li>While there is no stable release, an alpha of the platform's <code>@eolent/*</code> packages is published under npm's <code>latest</code> tag, so a plain install gets the newest one. The add-on packages <code>@eolent/parties</code> and <code>@eolent/invoicing</code> are an exception (checked on 2026-12-20): their <code>latest</code> is still <code>0.1.0-alpha.1</code>, and the newer versions are under <code>next</code>.</li>
       <li>The generated code is yours; a release lists what changed in what the generators write.</li>
       <li>Do not build something you want to keep on an alpha without reading the stability page first.</li>
     </ul>
