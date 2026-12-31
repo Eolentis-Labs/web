@@ -22,6 +22,10 @@ In November 2026 a coding agent (Claude Code, <code>claude-opus-5-5</code>) buil
 What this does not show: it is one application and one model, the Eolent packages were built from source, and the cost is the model's use only, not people's time. <a href="https://github.com/eolent/eolent-realworld">The brief, transcripts and results</a> and <a href="https://github.com/eolent/eolent-realworld-example-app">the application</a> are public.
 </p> <p>
 With Claude Code, start with the <a href="https://github.com/eolent/eolent-claude-plugin">Eolent plugin</a>. For other agents, see <a href="https://github.com/eolent/eolent/blob/main/docs/using-with-coding-agents.md">using Eolent with coding agents</a>.
+</p> <h2 id="why-shared">Why not have your agent build it all?</h2> <p>
+It can. Then tenancy, permissions, audit, background jobs and webhooks are your code, and so is every fix they will need. Keeping that code right is ongoing work.
+</p> <p>
+On Eolent that part is shared. From 1 to 30 December 2026 we merged 930 pull requests in the specification, both backends and the React kit, documentation and automatic dependency updates included; that counts activity, not quality. An application gets the released changes by upgrading; in the alpha, an upgrade can also ask for changes in your code. <a href="/eolent/when-to-use/#build-it-yourself">What you get, what it costs you, and when to build it yourself</a>.
 </p> <h2 id="databases">Your database</h2> <table> <thead><tr><th>Backend</th><th>PostgreSQL</th><th>SQL Server</th><th>MySQL</th></tr></thead> <tbody> <tr><th scope="row">.NET</th><td>Yes</td><td>Yes</td><td>No</td></tr> <tr><th scope="row">Java (Kotlin)</th><td>Yes</td><td>No</td><td>Yes</td></tr> </tbody> </table> <p>
 Oracle Database support is planned for 2027, as a paid add-on. What is supported today stays free.
 </p> <h2>The short path on .NET</h2> <pre><code>dotnet new install Eolent.Templates
