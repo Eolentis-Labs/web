@@ -12,6 +12,7 @@
 - [Files on a record, added by an agent](https://eolentislabs.com/eolent/files-proof/): a proof run: Claude Code adds file attachments to a running contract register, a PDF is attached and opened in the browser, a restore brings it back, and what the run does not show
 - [Own records, built by an agent](https://eolentislabs.com/eolent/own-records-proof/): a proof run: Claude Code builds a contract register in which each department sees only its own contracts; three people check it in a browser, with what the run found wrong
 - [New screens on an existing application's tables](https://eolentislabs.com/eolent/existing-application-proof/): a trial run from source, not released: an Eolent application on the 69 tables of an open-source ERP while the old application kept running, with what an owner still could not do
+- [What an agent rebuilt, and what it could not](https://eolentislabs.com/eolent/rebuild-trial/): a trial rebuild of an existing application from its description: 78 of 619 requirements, no data loaded, connections to other systems missing
 - [When to use Eolent](https://eolentislabs.com/eolent/when-to-use/): when it fits, when not, and comparisons
 - [FAQ](https://eolentislabs.com/eolent/faq/): short answers about the alpha, the licence, what is free and security
 - [Using Eolent with Claude Code and other agents](https://eolentislabs.com/eolent/claude/): AGENTS.md, the command line, the MCP server, the Claude Code plugin
